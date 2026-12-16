@@ -8,10 +8,13 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0f172a; color: #f1f5f9; padding: 14px; }
     .container { max-width: 760px; margin: 0 auto; }
-    header { text-align: center; padding: 16px 12px; background: #1e293b; border-radius: 12px; margin-bottom: 14px; border: 1px solid #334155; }
+    header { text-align: center; padding: 16px 12px; background: #1e293b; border-radius: 12px; margin-bottom: 12px; border: 1px solid #334155; }
     header h1 { font-size: 1.25rem; color: #fbbf24; margin-bottom: 4px; }
     header p { font-size: 0.8rem; color: #94a3b8; }
-    .refresh-btn { display: block; width: 100%; padding: 10px; margin-bottom: 14px; background: #0ea5e9; color: #0f172a; font-weight: 700; border: none; border-radius: 8px; cursor: pointer; }
+    .info-waktu { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #334155; font-size: 0.78rem; color: #cbd5e1; line-height: 1.5; }
+    .refresh-btn { display: block; width: 100%; padding: 11px; margin-bottom: 8px; background: #0ea5e9; color: #0f172a; font-weight: 700; font-size: 0.92rem; border: none; border-radius: 8px; cursor: pointer; transition: opacity 0.2s, background 0.2s; }
+    .refresh-btn:disabled { opacity: 0.65; cursor: wait; }
+    .status-cek { text-align: center; font-size: 0.78rem; color: #94a3b8; min-height: 1.2em; margin-bottom: 12px; }
     .tabs { display: flex; gap: 8px; margin-bottom: 14px; }
     .tab-btn { flex: 1; padding: 10px; border: none; border-radius: 8px; background: #1e293b; color: #cbd5e1; font-weight: 700; cursor: pointer; font-size: 0.9rem; }
     .tab-btn.active { background: #2563eb; color: #fff; }
@@ -44,8 +47,12 @@
     <header>
       <h1 id="judulTurnamen">🏸 Memuat Data Turnamen...</h1>
       <p id="subJudul">Mode Publik (Viewer Only)</p>
+      <div class="info-waktu" id="infoWaktu">Memeriksa waktu pembaruan...</div>
     </header>
-    <button class="refresh-btn" onclick="muatData()">🔄 Muat Ulang Skor Terbaru</button>
+
+    <button class="refresh-btn" id="btnRefresh" onclick="muatData(true)">🔄 Muat Ulang Skor Terbaru</button>
+    <div class="status-cek" id="statusCek"></div>
+
     <div class="tabs">
       <button class="tab-btn active" onclick="bukaTab('klasemen', this)">📊 Klasemen</button>
       <button class="tab-btn" onclick="bukaTab('jadwal', this)">📅 Jadwal & Hasil</button>
@@ -55,6 +62,8 @@
   </div>
 
   <script>
+    let jejakDataTerakhir = '';
+
     function bukaTab(nama, btn) {
       document.getElementById('tab-klasemen').style.display = nama === 'klasemen' ? 'block' : 'none';
       document.getElementById('tab-jadwal').style.display = nama === 'jadwal' ? 'block' : 'none';
@@ -62,22 +71,75 @@
       btn.classList.add('active');
     }
 
-    async function muatData() {
+    function buatJejakData(data) {
+      return JSON.stringify({
+        w: data.waktuUpdate || '',
+        j: (data.jadwalPartai || []).map(p => [p.id, p.skorP1, p.skorP2, p.selesai]),
+        p: (data.daftarPeserta || []).map(x => [x.id, x.nama, x.koreksiMenang, x.koreksiKalah, x.koreksiPoinMasuk, x.koreksiPoinKeluar])
+      });
+    }
+
+    function jamSekarang() {
+      return new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) + ' WIB';
+    }
+
+    async function muatData(dariTombol = false) {
+      const btn = document.getElementById('btnRefresh');
+      const statusEl = document.getElementById('statusCek');
+
+      if (dariTombol) {
+        btn.disabled = true;
+        btn.textContent = '⏳ Mengambil data terbaru...';
+        statusEl.textContent = '';
+      }
+
       try {
-        const res = await fetch('./data-turnamen.json?t=' + Date.now());
+        const res = await fetch('./data-turnamen.json?t=' + Date.now(), { cache: 'no-store' });
         if (!res.ok) throw new Error('Data belum ditemukan');
         const data = await res.json();
+
+        const jejakBaru = buatJejakData(data);
+        const adaPerubahan = jejakDataTerakhir !== '' && jejakBaru !== jejakDataTerakhir;
+        jejakDataTerakhir = jejakBaru;
+
         renderSemua(data);
+
+        const updatePanitia = data.waktuUpdate ? `Update panitia: <strong>${data.waktuUpdate}</strong>` : 'Update panitia: -';
+        document.getElementById('infoWaktu').innerHTML = `${updatePanitia} &nbsp;|&nbsp; Dicek: <strong>${jamSekarang()}</strong>`;
+
+        if (dariTombol) {
+          if (adaPerubahan) {
+            btn.textContent = '🎉 Skor Baru Berhasil Dimuat!';
+            btn.style.background = '#22c55e';
+            statusEl.textContent = 'Data klasemen dan jadwal telah diperbarui.';
+          } else {
+            btn.textContent = '✅ Data Sudah Paling Baru';
+            statusEl.textContent = 'Belum ada perubahan skor baru di server (jika baru disimpan panitia, tunggu ±45 detik lalu coba lagi).';
+          }
+          setTimeout(() => {
+            btn.textContent = '🔄 Muat Ulang Skor Terbaru';
+            btn.style.background = '#0ea5e9';
+            btn.disabled = false;
+          }, 2200);
+        }
       } catch (e) {
         document.getElementById('judulTurnamen').textContent = '🏸 Menunggu Data Turnamen...';
-        document.getElementById('subJudul').textContent = 'Pastikan file data-turnamen.json sudah tersinkron di repositori ini.';
+        document.getElementById('infoWaktu').textContent = 'Belum ada data tersinkron di server.';
+        if (dariTombol) {
+          btn.textContent = '⚠️ Gagal Memuat Data';
+          statusEl.textContent = 'Periksa koneksi internet Anda lalu coba lagi.';
+          setTimeout(() => {
+            btn.textContent = '🔄 Muat Ulang Skor Terbaru';
+            btn.disabled = false;
+          }, 2200);
+        }
       }
     }
 
     function renderSemua(data) {
       document.title = data.namaTurnamen || 'Klasemen Turnamen';
       document.getElementById('judulTurnamen').textContent = '🏸 ' + (data.namaTurnamen || 'Turnamen Badminton');
-      document.getElementById('subJudul').textContent = 'Mode Publik (Viewer Only) · Terhubung Langsung';
+      document.getElementById('subJudul').textContent = 'Mode Publik (Viewer Only)';
 
       const mapPeserta = {};
       (data.daftarPeserta || []).forEach(p => { mapPeserta[p.id] = p.nama; });
@@ -154,7 +216,7 @@
       }).join('');
     }
 
-    muatData();
+    muatData(false);
   </script>
 </body>
 </html>
