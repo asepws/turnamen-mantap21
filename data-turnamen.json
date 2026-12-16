@@ -192,9 +192,9 @@
       "grup": "Grup 1",
       "idPasangan1": "g1-2",
       "idPasangan2": "g1-5",
-      "skorP1": 0,
-      "skorP2": 0,
-      "selesai": false,
+      "skorP1": 42,
+      "skorP2": 37,
+      "selesai": true,
       "keterangan": ""
     },
     {
@@ -516,5 +516,6 @@
       "selesai": false,
       "keterangan": "Bye Grup 2: Suripto / Ryan 09"
     }
-  ]
+  ],
+  "waktuUpdate": "15.31.39 WIB"
 }
