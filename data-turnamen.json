@@ -1,0 +1,520 @@
+{
+  "namaTurnamen": "TURNAMEN BADMINTON MANTAP 21",
+  "daftarPeserta": [
+    {
+      "id": "g1-1",
+      "grup": "Grup 1",
+      "nama": "Arif / Aris",
+      "koreksiMenang": 0,
+      "koreksiKalah": 0,
+      "koreksiPoinMasuk": 0,
+      "koreksiPoinKeluar": 0
+    },
+    {
+      "id": "g1-2",
+      "grup": "Grup 1",
+      "nama": "Fauzan / Sarono 05",
+      "koreksiMenang": 0,
+      "koreksiKalah": 0,
+      "koreksiPoinMasuk": 0,
+      "koreksiPoinKeluar": 0
+    },
+    {
+      "id": "g1-3",
+      "grup": "Grup 1",
+      "nama": "Patno / Lily",
+      "koreksiMenang": 0,
+      "koreksiKalah": 0,
+      "koreksiPoinMasuk": 0,
+      "koreksiPoinKeluar": 0
+    },
+    {
+      "id": "g1-4",
+      "grup": "Grup 1",
+      "nama": "Ryan 17 / Asep 05",
+      "koreksiMenang": 0,
+      "koreksiKalah": 0,
+      "koreksiPoinMasuk": 0,
+      "koreksiPoinKeluar": 0
+    },
+    {
+      "id": "g1-5",
+      "grup": "Grup 1",
+      "nama": "Sunardi / Imam",
+      "koreksiMenang": 0,
+      "koreksiKalah": 0,
+      "koreksiPoinMasuk": 0,
+      "koreksiPoinKeluar": 0
+    },
+    {
+      "id": "g1-6",
+      "grup": "Grup 1",
+      "nama": "Firman / Ali Askur",
+      "koreksiMenang": 0,
+      "koreksiKalah": 0,
+      "koreksiPoinMasuk": 0,
+      "koreksiPoinKeluar": 0
+    },
+    {
+      "id": "g2-1",
+      "grup": "Grup 2",
+      "nama": "Suripto / Ryan 09",
+      "koreksiMenang": 0,
+      "koreksiKalah": 0,
+      "koreksiPoinMasuk": 0,
+      "koreksiPoinKeluar": 0
+    },
+    {
+      "id": "g2-2",
+      "grup": "Grup 2",
+      "nama": "Tono / Neko",
+      "koreksiMenang": 0,
+      "koreksiKalah": 0,
+      "koreksiPoinMasuk": 0,
+      "koreksiPoinKeluar": 0
+    },
+    {
+      "id": "g2-3",
+      "grup": "Grup 2",
+      "nama": "Yoga / Rumli",
+      "koreksiMenang": 0,
+      "koreksiKalah": 0,
+      "koreksiPoinMasuk": 0,
+      "koreksiPoinKeluar": 0
+    },
+    {
+      "id": "g2-4",
+      "grup": "Grup 2",
+      "nama": "Tri Wijaya / Anam",
+      "koreksiMenang": 0,
+      "koreksiKalah": 0,
+      "koreksiPoinMasuk": 0,
+      "koreksiPoinKeluar": 0
+    },
+    {
+      "id": "g2-5",
+      "grup": "Grup 2",
+      "nama": "Nowo / Muktiardi",
+      "koreksiMenang": 0,
+      "koreksiKalah": 0,
+      "koreksiPoinMasuk": 0,
+      "koreksiPoinKeluar": 0
+    },
+    {
+      "id": "g2-6",
+      "grup": "Grup 2",
+      "nama": "Keling / Ali 05",
+      "koreksiMenang": 0,
+      "koreksiKalah": 0,
+      "koreksiPoinMasuk": 0,
+      "koreksiPoinKeluar": 0
+    },
+    {
+      "id": "g2-7",
+      "grup": "Grup 2",
+      "nama": "Deni / Nandar",
+      "koreksiMenang": 0,
+      "koreksiKalah": 0,
+      "koreksiPoinMasuk": 0,
+      "koreksiPoinKeluar": 0
+    }
+  ],
+  "jadwalPartai": [
+    {
+      "id": "p-1",
+      "ronde": "Ronde 1",
+      "grup": "Grup 1",
+      "idPasangan1": "g1-2",
+      "idPasangan2": "g1-3",
+      "skorP1": 34,
+      "skorP2": 42,
+      "selesai": true,
+      "keterangan": ""
+    },
+    {
+      "id": "p-2",
+      "ronde": "Ronde 1",
+      "grup": "Grup 2",
+      "idPasangan1": "g2-1",
+      "idPasangan2": "g2-6",
+      "skorP1": 42,
+      "skorP2": 39,
+      "selesai": true,
+      "keterangan": ""
+    },
+    {
+      "id": "p-3",
+      "ronde": "Ronde 1",
+      "grup": "Grup 1",
+      "idPasangan1": "g1-1",
+      "idPasangan2": "g1-5",
+      "skorP1": 0,
+      "skorP2": 0,
+      "selesai": false,
+      "keterangan": ""
+    },
+    {
+      "id": "p-4",
+      "ronde": "Ronde 1",
+      "grup": "Grup 2",
+      "idPasangan1": "g2-2",
+      "idPasangan2": "g2-5",
+      "skorP1": 0,
+      "skorP2": 0,
+      "selesai": false,
+      "keterangan": ""
+    },
+    {
+      "id": "p-5",
+      "ronde": "Ronde 1",
+      "grup": "Grup 1",
+      "idPasangan1": "g1-4",
+      "idPasangan2": "g1-6",
+      "skorP1": 0,
+      "skorP2": 0,
+      "selesai": false,
+      "keterangan": ""
+    },
+    {
+      "id": "p-6",
+      "ronde": "Ronde 1",
+      "grup": "Grup 2",
+      "idPasangan1": "g2-3",
+      "idPasangan2": "g2-4",
+      "skorP1": 42,
+      "skorP2": 37,
+      "selesai": true,
+      "keterangan": "Bye Grup 2: Deni / Nandar"
+    },
+    {
+      "id": "p-7",
+      "ronde": "Ronde 2",
+      "grup": "Grup 1",
+      "idPasangan1": "g1-2",
+      "idPasangan2": "g1-5",
+      "skorP1": 0,
+      "skorP2": 0,
+      "selesai": false,
+      "keterangan": ""
+    },
+    {
+      "id": "p-8",
+      "ronde": "Ronde 2",
+      "grup": "Grup 2",
+      "idPasangan1": "g2-7",
+      "idPasangan2": "g2-5",
+      "skorP1": 0,
+      "skorP2": 0,
+      "selesai": false,
+      "keterangan": ""
+    },
+    {
+      "id": "p-9",
+      "ronde": "Ronde 2",
+      "grup": "Grup 1",
+      "idPasangan1": "g1-3",
+      "idPasangan2": "g1-6",
+      "skorP1": 0,
+      "skorP2": 0,
+      "selesai": false,
+      "keterangan": ""
+    },
+    {
+      "id": "p-10",
+      "ronde": "Ronde 2",
+      "grup": "Grup 2",
+      "idPasangan1": "g2-1",
+      "idPasangan2": "g2-4",
+      "skorP1": 0,
+      "skorP2": 0,
+      "selesai": false,
+      "keterangan": ""
+    },
+    {
+      "id": "p-11",
+      "ronde": "Ronde 2",
+      "grup": "Grup 1",
+      "idPasangan1": "g1-1",
+      "idPasangan2": "g1-4",
+      "skorP1": 0,
+      "skorP2": 0,
+      "selesai": false,
+      "keterangan": ""
+    },
+    {
+      "id": "p-12",
+      "ronde": "Ronde 2",
+      "grup": "Grup 2",
+      "idPasangan1": "g2-2",
+      "idPasangan2": "g2-3",
+      "skorP1": 0,
+      "skorP2": 0,
+      "selesai": false,
+      "keterangan": "Bye Grup 2: Keling / Ali 05"
+    },
+    {
+      "id": "p-13",
+      "ronde": "Ronde 3",
+      "grup": "Grup 1",
+      "idPasangan1": "g1-2",
+      "idPasangan2": "g1-6",
+      "skorP1": 0,
+      "skorP2": 0,
+      "selesai": false,
+      "keterangan": ""
+    },
+    {
+      "id": "p-14",
+      "ronde": "Ronde 3",
+      "grup": "Grup 2",
+      "idPasangan1": "g2-6",
+      "idPasangan2": "g2-4",
+      "skorP1": 0,
+      "skorP2": 0,
+      "selesai": false,
+      "keterangan": ""
+    },
+    {
+      "id": "p-15",
+      "ronde": "Ronde 3",
+      "grup": "Grup 1",
+      "idPasangan1": "g1-5",
+      "idPasangan2": "g1-4",
+      "skorP1": 0,
+      "skorP2": 0,
+      "selesai": false,
+      "keterangan": ""
+    },
+    {
+      "id": "p-16",
+      "ronde": "Ronde 3",
+      "grup": "Grup 2",
+      "idPasangan1": "g2-7",
+      "idPasangan2": "g2-3",
+      "skorP1": 0,
+      "skorP2": 0,
+      "selesai": false,
+      "keterangan": ""
+    },
+    {
+      "id": "p-17",
+      "ronde": "Ronde 3",
+      "grup": "Grup 1",
+      "idPasangan1": "g1-3",
+      "idPasangan2": "g1-1",
+      "skorP1": 0,
+      "skorP2": 0,
+      "selesai": false,
+      "keterangan": ""
+    },
+    {
+      "id": "p-18",
+      "ronde": "Ronde 3",
+      "grup": "Grup 2",
+      "idPasangan1": "g2-1",
+      "idPasangan2": "g2-2",
+      "skorP1": 0,
+      "skorP2": 0,
+      "selesai": false,
+      "keterangan": "Bye Grup 2: Nowo / Muktiardi"
+    },
+    {
+      "id": "p-19",
+      "ronde": "Ronde 4",
+      "grup": "Grup 1",
+      "idPasangan1": "g1-2",
+      "idPasangan2": "g1-4",
+      "skorP1": 0,
+      "skorP2": 0,
+      "selesai": false,
+      "keterangan": ""
+    },
+    {
+      "id": "p-20",
+      "ronde": "Ronde 4",
+      "grup": "Grup 2",
+      "idPasangan1": "g2-5",
+      "idPasangan2": "g2-3",
+      "skorP1": 0,
+      "skorP2": 0,
+      "selesai": false,
+      "keterangan": ""
+    },
+    {
+      "id": "p-21",
+      "ronde": "Ronde 4",
+      "grup": "Grup 1",
+      "idPasangan1": "g1-6",
+      "idPasangan2": "g1-1",
+      "skorP1": 0,
+      "skorP2": 0,
+      "selesai": false,
+      "keterangan": ""
+    },
+    {
+      "id": "p-22",
+      "ronde": "Ronde 4",
+      "grup": "Grup 2",
+      "idPasangan1": "g2-6",
+      "idPasangan2": "g2-2",
+      "skorP1": 0,
+      "skorP2": 0,
+      "selesai": false,
+      "keterangan": ""
+    },
+    {
+      "id": "p-23",
+      "ronde": "Ronde 4",
+      "grup": "Grup 1",
+      "idPasangan1": "g1-5",
+      "idPasangan2": "g1-3",
+      "skorP1": 0,
+      "skorP2": 0,
+      "selesai": false,
+      "keterangan": ""
+    },
+    {
+      "id": "p-24",
+      "ronde": "Ronde 4",
+      "grup": "Grup 2",
+      "idPasangan1": "g2-7",
+      "idPasangan2": "g2-1",
+      "skorP1": 0,
+      "skorP2": 0,
+      "selesai": false,
+      "keterangan": "Bye Grup 2: Tri Wijaya / Anam"
+    },
+    {
+      "id": "p-25",
+      "ronde": "Ronde 5",
+      "grup": "Grup 1",
+      "idPasangan1": "g1-2",
+      "idPasangan2": "g1-1",
+      "skorP1": 0,
+      "skorP2": 0,
+      "selesai": false,
+      "keterangan": ""
+    },
+    {
+      "id": "p-26",
+      "ronde": "Ronde 5",
+      "grup": "Grup 2",
+      "idPasangan1": "g2-4",
+      "idPasangan2": "g2-2",
+      "skorP1": 0,
+      "skorP2": 0,
+      "selesai": false,
+      "keterangan": ""
+    },
+    {
+      "id": "p-27",
+      "ronde": "Ronde 5",
+      "grup": "Grup 1",
+      "idPasangan1": "g1-4",
+      "idPasangan2": "g1-3",
+      "skorP1": 0,
+      "skorP2": 0,
+      "selesai": false,
+      "keterangan": ""
+    },
+    {
+      "id": "p-28",
+      "ronde": "Ronde 5",
+      "grup": "Grup 2",
+      "idPasangan1": "g2-5",
+      "idPasangan2": "g2-1",
+      "skorP1": 0,
+      "skorP2": 0,
+      "selesai": false,
+      "keterangan": ""
+    },
+    {
+      "id": "p-29",
+      "ronde": "Ronde 5",
+      "grup": "Grup 1",
+      "idPasangan1": "g1-6",
+      "idPasangan2": "g1-5",
+      "skorP1": 0,
+      "skorP2": 0,
+      "selesai": false,
+      "keterangan": ""
+    },
+    {
+      "id": "p-30",
+      "ronde": "Ronde 5",
+      "grup": "Grup 2",
+      "idPasangan1": "g2-6",
+      "idPasangan2": "g2-7",
+      "skorP1": 0,
+      "skorP2": 0,
+      "selesai": false,
+      "keterangan": "Bye Grup 2: Yoga / Rumli"
+    },
+    {
+      "id": "p-31",
+      "ronde": "Ronde 6",
+      "grup": "Grup 2",
+      "idPasangan1": "g2-3",
+      "idPasangan2": "g2-1",
+      "skorP1": 0,
+      "skorP2": 0,
+      "selesai": false,
+      "keterangan": ""
+    },
+    {
+      "id": "p-32",
+      "ronde": "Ronde 6",
+      "grup": "Grup 2",
+      "idPasangan1": "g2-4",
+      "idPasangan2": "g2-7",
+      "skorP1": 0,
+      "skorP2": 0,
+      "selesai": false,
+      "keterangan": ""
+    },
+    {
+      "id": "p-33",
+      "ronde": "Ronde 6",
+      "grup": "Grup 2",
+      "idPasangan1": "g2-5",
+      "idPasangan2": "g2-6",
+      "skorP1": 0,
+      "skorP2": 0,
+      "selesai": false,
+      "keterangan": "Bye Grup 2: Tono / Neko"
+    },
+    {
+      "id": "p-34",
+      "ronde": "Ronde 7",
+      "grup": "Grup 2",
+      "idPasangan1": "g2-2",
+      "idPasangan2": "g2-7",
+      "skorP1": 0,
+      "skorP2": 0,
+      "selesai": false,
+      "keterangan": ""
+    },
+    {
+      "id": "p-35",
+      "ronde": "Ronde 7",
+      "grup": "Grup 2",
+      "idPasangan1": "g2-3",
+      "idPasangan2": "g2-6",
+      "skorP1": 0,
+      "skorP2": 0,
+      "selesai": false,
+      "keterangan": ""
+    },
+    {
+      "id": "p-36",
+      "ronde": "Ronde 7",
+      "grup": "Grup 2",
+      "idPasangan1": "g2-4",
+      "idPasangan2": "g2-5",
+      "skorP1": 0,
+      "skorP2": 0,
+      "selesai": false,
+      "keterangan": "Bye Grup 2: Suripto / Ryan 09"
+    }
+  ]
+}
