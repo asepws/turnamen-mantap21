@@ -137,9 +137,9 @@
       "grup": "Grup 2",
       "idPasangan1": "g2-1",
       "idPasangan2": "g2-6",
-      "skorP1": 42,
-      "skorP2": 39,
-      "selesai": true,
+      "skorP1": 0,
+      "skorP2": 0,
+      "selesai": false,
       "keterangan": ""
     },
     {
