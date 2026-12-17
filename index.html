@@ -72,16 +72,15 @@
     let jejakDataTerakhir = '';
 
     const LABEL_ATURAN_KLASEMEN = {
-      menang_h2h_selisih_poin: 'Urutan Prioritas: <strong>1. Jumlah Menang</strong> → <strong>2. Head-to-Head</strong> → <strong>3. Selisih Poin</strong> → <strong>4. Poin Masuk</strong>',
-      menang_h2h_poin_selisih: 'Urutan Prioritas: <strong>1. Jumlah Menang</strong> → <strong>2. Head-to-Head</strong> → <strong>3. Poin Masuk</strong> → <strong>4. Selisih Poin</strong>',
-      menang_selisih_poin: 'Urutan Prioritas: <strong>1. Jumlah Menang</strong> → <strong>2. Selisih Poin</strong> → <strong>3. Poin Masuk</strong>',
+      menang_selisih_poin_h2h: 'Urutan Prioritas: <strong>1. Jumlah Menang</strong> → <strong>2. Selisih Poin</strong> → <strong>3. Poin Masuk</strong> → <strong>4. H2H</strong>',
+      menang_poin_selisih_h2h: 'Urutan Prioritas: <strong>1. Jumlah Menang</strong> → <strong>2. Poin Masuk</strong> → <strong>3. Selisih Poin</strong> → <strong>4. H2H</strong>',
       menang_poin_selisih: 'Urutan Prioritas: <strong>1. Jumlah Menang</strong> → <strong>2. Poin Masuk</strong> → <strong>3. Selisih Poin</strong>',
       menang_poin: 'Urutan Prioritas: <strong>1. Jumlah Menang</strong> → <strong>2. Poin Masuk</strong>'
     };
 
     function getAturanKlasemen(data) {
-      const nilai = (data && data.aturanKlasemen) || 'menang_selisih_poin';
-      return LABEL_ATURAN_KLASEMEN[nilai] ? nilai : 'menang_selisih_poin';
+      const nilai = (data && data.aturanKlasemen) || 'menang_selisih_poin_h2h';
+      return LABEL_ATURAN_KLASEMEN[nilai] ? nilai : 'menang_selisih_poin_h2h';
     }
 
     function cekPemenangHeadToHead(idA, idB, namaGrup, jadwalPartai) {
@@ -220,22 +219,10 @@
         const urut = list.sort((a, b) => {
           if (b.menang !== a.menang) return b.menang - a.menang;
 
-          if (aturan === 'menang_h2h_poin_selisih') {
-            if (jumlahTimPerMenang[a.menang] === 2) {
-              const h2h = cekPemenangHeadToHead(a.id, b.id, namaGrup, data.jadwalPartai);
-              if (h2h !== 0) return h2h;
-            }
+          if (aturan === 'menang_poin_selisih_h2h') {
             if (b.pm !== a.pm) return b.pm - a.pm;
-            return b.sel - a.sel;
-          }
-          
-          if (aturan === 'menang_h2h_selisih_poin') {
-            if (jumlahTimPerMenang[a.menang] === 2) {
-              const h2h = cekPemenangHeadToHead(a.id, b.id, namaGrup, data.jadwalPartai);
-              if (h2h !== 0) return h2h;
-            }
             if (b.sel !== a.sel) return b.sel - a.sel;
-            return b.pm - a.pm;
+            return cekPemenangHeadToHead(a.id, b.id, namaGrup, data.jadwalPartai);
           }
 
           if (aturan === 'menang_poin_selisih') {
@@ -247,9 +234,10 @@
             return b.pm - a.pm;
           }
 
-          // Default: menang_selisih_poin
+          // Default: menang_selisih_poin_h2h
           if (b.sel !== a.sel) return b.sel - a.sel;
-          return b.pm - a.pm;
+          if (b.pm !== a.pm) return b.pm - a.pm;
+          return cekPemenangHeadToHead(a.id, b.id, namaGrup, data.jadwalPartai);
         });
 
         const rows = urut.map((p, i) => `
