@@ -19,7 +19,9 @@
     .tab-btn { flex: 1; padding: 10px; border: none; border-radius: 8px; background: #1e293b; color: #cbd5e1; font-weight: 700; cursor: pointer; font-size: 0.9rem; }
     .tab-btn.active { background: #2563eb; color: #fff; }
     .card { background: #1e293b; border-radius: 12px; padding: 12px; margin-bottom: 14px; border: 1px solid #334155; }
-    .card h3 { font-size: 0.95rem; margin-bottom: 10px; color: #38bdf8; }
+    .card h3 { font-size: 0.95rem; margin-bottom: 4px; color: #38bdf8; }
+    .info-prioritas { font-size: 0.76rem; color: #cbd5e1; margin-bottom: 10px; }
+    .info-prioritas strong { color: #fbbf24; }
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
     th, td { padding: 8px 6px; border-bottom: 1px solid #334155; white-space: nowrap; }
@@ -40,10 +42,8 @@
     .team.pemenang { color: #fbbf24; }
     .score-box { background: #0f172a; padding: 5px 10px; border-radius: 6px; font-weight: 800; color: #38bdf8; font-size: 0.92rem; }
     .match-note { margin-top: 7px; font-size: 0.75rem; color: #94a3b8; }
-    footer { text-align: center;  padding: 14px 12px;  background: #1e293b;  border-radius: 12px;  margin-top: 16px;  border: 1px solid #334155; font-size: 0.78rem; color: #94a3b8;
-            line-height: 1.5;}
-    footer strong { color: #fbbf24; font-weight: 600;}
-
+    footer { text-align: center; padding: 14px 12px; background: #1e293b; border-radius: 12px; margin-top: 16px; border: 1px solid #334155; font-size: 0.78rem; color: #94a3b8; line-height: 1.5; }
+    footer strong { color: #fbbf24; font-weight: 600; }
   </style>
 </head>
 <body>
@@ -64,13 +64,44 @@
     <div id="tab-klasemen"></div>
     <div id="tab-jadwal" style="display:none;"></div>
     <footer>
-  &copy; <span id="tahun-copyright">2026</span> <strong>Asep WS</strong> &middot; Turnamen Mini Mantap 21 &middot; VGH Rw.21, Babelan, Bekasi.
-</footer>
-
+      &copy; <span id="tahun-copyright">2026</span> <strong>Asep WS</strong> &middot; Turnamen Mini Mantap 21 &middot; VGH Rw.21, Babelan, Bekasi.
+    </footer>
   </div>
 
   <script>
     let jejakDataTerakhir = '';
+
+    const LABEL_ATURAN_KLASEMEN = {
+      menang_selisih_poin: 'Urutan Prioritas: <strong>1. Jumlah Menang</strong> → <strong>2. Selisih Poin</strong> → <strong>3. Poin Masuk</strong>',
+      menang_h2h_selisih_poin: 'Urutan Prioritas: <strong>1. Jumlah Menang</strong> → <strong>2. Head-to-Head</strong> → <strong>3. Selisih Poin</strong> → <strong>4. Poin Masuk</strong>',
+      menang_poin_selisih: 'Urutan Prioritas: <strong>1. Jumlah Menang</strong> → <strong>2. Poin Masuk</strong> → <strong>3. Selisih Poin</strong>',
+      menang_poin: 'Urutan Prioritas: <strong>1. Jumlah Menang</strong> → <strong>2. Poin Masuk</strong>'
+    };
+
+    function getAturanKlasemen(data) {
+      const nilai = (data && data.aturanKlasemen) || 'menang_selisih_poin';
+      return LABEL_ATURAN_KLASEMEN[nilai] ? nilai : 'menang_selisih_poin';
+    }
+
+    function cekPemenangHeadToHead(idA, idB, namaGrup, jadwalPartai) {
+      let menangA = 0;
+      let menangB = 0;
+      (jadwalPartai || []).forEach(partai => {
+        if (!partai.selesai || partai.grup !== namaGrup) return;
+        const s1 = Number(partai.skorP1) || 0;
+        const s2 = Number(partai.skorP2) || 0;
+        if (partai.idPasangan1 === idA && partai.idPasangan2 === idB) {
+          if (s1 > s2) menangA++;
+          else if (s2 > s1) menangB++;
+        } else if (partai.idPasangan1 === idB && partai.idPasangan2 === idA) {
+          if (s2 > s1) menangA++;
+          else if (s1 > s2) menangB++;
+        }
+      });
+      if (menangA > menangB) return -1;
+      if (menangB > menangA) return 1;
+      return 0;
+    }
 
     function bukaTab(nama, btn) {
       document.getElementById('tab-klasemen').style.display = nama === 'klasemen' ? 'block' : 'none';
@@ -82,6 +113,7 @@
     function buatJejakData(data) {
       return JSON.stringify({
         w: data.waktuUpdate || '',
+        a: data.aturanKlasemen || 'menang_selisih_poin',
         j: (data.jadwalPartai || []).map(p => [p.id, p.skorP1, p.skorP2, p.selesai]),
         p: (data.daftarPeserta || []).map(x => [x.id, x.nama, x.koreksiMenang, x.koreksiKalah, x.koreksiPoinMasuk, x.koreksiPoinKeluar])
       });
@@ -149,6 +181,9 @@
       document.getElementById('judulTurnamen').textContent = '🏸 ' + (data.namaTurnamen || 'Turnamen Badminton');
       document.getElementById('subJudul').textContent = 'Mode Publik (Viewer Only)';
 
+      const aturan = getAturanKlasemen(data);
+      const teksPrioritas = LABEL_ATURAN_KLASEMEN[aturan];
+
       const mapPeserta = {};
       (data.daftarPeserta || []).forEach(p => { mapPeserta[p.id] = p.nama; });
 
@@ -158,7 +193,7 @@
           const m = Number(p.koreksiMenang) || 0;
           const k = Number(p.koreksiKalah) || 0;
           stats[p.id] = {
-            nama: p.nama, main: m + k, menang: m, kalah: k,
+            id: p.id, nama: p.nama, main: m + k, menang: m, kalah: k,
             pm: Number(p.koreksiPoinMasuk) || 0, pk: Number(p.koreksiPoinKeluar) || 0
           };
         });
@@ -173,9 +208,39 @@
           if (s1 > s2) { p1.menang++; p2.kalah++; } else if (s2 > s1) { p2.menang++; p1.kalah++; }
         });
 
-        const urut = Object.values(stats)
-          .map(s => ({ ...s, sel: s.pm - s.pk }))
-          .sort((a, b) => (b.menang - a.menang) || (b.sel - a.sel) || (b.pm - a.pm));
+        const list = Object.values(stats).map(s => ({ ...s, sel: s.pm - s.pk }));
+
+        // Hitung jumlah tim dengan Menang yang sama (khusus H2H tepat 2 tim)
+        const jumlahTimPerMenang = {};
+        list.forEach(item => {
+          jumlahTimPerMenang[item.menang] = (jumlahTimPerMenang[item.menang] || 0) + 1;
+        });
+
+        const urut = list.sort((a, b) => {
+          if (b.menang !== a.menang) return b.menang - a.menang;
+
+          if (aturan === 'menang_h2h_selisih_poin') {
+            if (jumlahTimPerMenang[a.menang] === 2) {
+              const h2h = cekPemenangHeadToHead(a.id, b.id, namaGrup, data.jadwalPartai);
+              if (h2h !== 0) return h2h;
+            }
+            if (b.sel !== a.sel) return b.sel - a.sel;
+            return b.pm - a.pm;
+          }
+
+          if (aturan === 'menang_poin_selisih') {
+            if (b.pm !== a.pm) return b.pm - a.pm;
+            return b.sel - a.sel;
+          }
+
+          if (aturan === 'menang_poin') {
+            return b.pm - a.pm;
+          }
+
+          // Default: menang_selisih_poin
+          if (b.sel !== a.sel) return b.sel - a.sel;
+          return b.pm - a.pm;
+        });
 
         const rows = urut.map((p, i) => `
           <tr>
@@ -193,6 +258,7 @@
         return `
           <div class="card">
             <h3>🏆 KLASEMEN ${namaGrup.toUpperCase()}</h3>
+            <div class="info-prioritas">${teksPrioritas}</div>
             <div class="table-wrap">
               <table>
                 <thead><tr><th>#</th><th>Pasangan</th><th>Main</th><th>M</th><th>K</th><th>PM</th><th>PK</th><th>Selisih</th></tr></thead>
@@ -226,14 +292,13 @@
 
     muatData(false);
   </script>
-<script>
-  const tahunRilis = 2026;
-  const tahunSekarang = new Date().getFullYear();
-  const elTahun = document.getElementById("tahun-copyright");
-  if (elTahun) {
-    elTahun.textContent = tahunSekarang > tahunRilis ? `${tahunRilis}–${tahunSekarang}` : `${tahunRilis}`;
-  }
-</script>
-
+  <script>
+    const tahunRilis = 2026;
+    const tahunSekarang = new Date().getFullYear();
+    const elTahun = document.getElementById("tahun-copyright");
+    if (elTahun) {
+      elTahun.textContent = tahunSekarang > tahunRilis ? `${tahunRilis}–${tahunSekarang}` : `${tahunRilis}`;
+    }
+  </script>
 </body>
 </html>
