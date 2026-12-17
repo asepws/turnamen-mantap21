@@ -72,8 +72,9 @@
     let jejakDataTerakhir = '';
 
     const LABEL_ATURAN_KLASEMEN = {
-      menang_selisih_poin: 'Urutan Prioritas: <strong>1. Jumlah Menang</strong> → <strong>2. Selisih Poin</strong> → <strong>3. Poin Masuk</strong>',
       menang_h2h_selisih_poin: 'Urutan Prioritas: <strong>1. Jumlah Menang</strong> → <strong>2. Head-to-Head</strong> → <strong>3. Selisih Poin</strong> → <strong>4. Poin Masuk</strong>',
+      menang_h2h_poin_selisih: 'Urutan Prioritas: <strong>1. Jumlah Menang</strong> → <strong>2. Head-to-Head</strong> → <strong>3. Poin Masuk</strong> → <strong>4. Selisih Poin</strong>',
+      menang_selisih_poin: 'Urutan Prioritas: <strong>1. Jumlah Menang</strong> → <strong>2. Selisih Poin</strong> → <strong>3. Poin Masuk</strong>',
       menang_poin_selisih: 'Urutan Prioritas: <strong>1. Jumlah Menang</strong> → <strong>2. Poin Masuk</strong> → <strong>3. Selisih Poin</strong>',
       menang_poin: 'Urutan Prioritas: <strong>1. Jumlah Menang</strong> → <strong>2. Poin Masuk</strong>'
     };
@@ -219,6 +220,15 @@
         const urut = list.sort((a, b) => {
           if (b.menang !== a.menang) return b.menang - a.menang;
 
+          if (aturan === 'menang_h2h_poin_selisih') {
+            if (jumlahTimPerMenang[a.menang] === 2) {
+              const h2h = cekPemenangHeadToHead(a.id, b.id, namaGrup, data.jadwalPartai);
+              if (h2h !== 0) return h2h;
+            }
+            if (b.pm !== a.pm) return b.pm - a.pm;
+            return b.sel - a.sel;
+          }
+          
           if (aturan === 'menang_h2h_selisih_poin') {
             if (jumlahTimPerMenang[a.menang] === 2) {
               const h2h = cekPemenangHeadToHead(a.id, b.id, namaGrup, data.jadwalPartai);
