@@ -154,22 +154,22 @@
       "keterangan": ""
     },
     {
-      "id": "p-3",
-      "ronde": "Ronde 1",
+      "id": "p-21",
+      "ronde": "Ronde 2",
       "grup": "Grup 1",
-      "idPasangan1": "g1-3",
-      "idPasangan2": "g1-2",
+      "idPasangan1": "g1-6",
+      "idPasangan2": "g1-1",
       "skorP1": 0,
       "skorP2": 0,
       "selesai": false,
       "keterangan": ""
     },
     {
-      "id": "p-21",
-      "ronde": "Ronde 2",
+      "id": "p-3",
+      "ronde": "Ronde 1",
       "grup": "Grup 1",
-      "idPasangan1": "g1-6",
-      "idPasangan2": "g1-1",
+      "idPasangan1": "g1-3",
+      "idPasangan2": "g1-2",
       "skorP1": 0,
       "skorP2": 0,
       "selesai": false,
@@ -517,6 +517,6 @@
       "keterangan": "Bye Grup 2: Suripto / Ryan 09"
     }
   ],
-  "waktuUpdate": "14.40.02 WIB",
+  "waktuUpdate": "14.40.04 WIB",
   "aturanKlasemen": "menang_selisih_poin_h2h"
 }
