@@ -454,8 +454,8 @@
       "id": "p-31",
       "ronde": "Ronde 6",
       "grup": "Grup 2",
-      "idPasangan1": "g2-3",
-      "idPasangan2": "g2-1",
+      "idPasangan1": "g2-1",
+      "idPasangan2": "g2-3",
       "skorP1": 0,
       "skorP2": 0,
       "selesai": false,
@@ -517,6 +517,6 @@
       "keterangan": "Bye Grup 2: Suripto / Ryan 09"
     }
   ],
-  "waktuUpdate": "15.03.04 WIB",
+  "waktuUpdate": "15.03.21 WIB",
   "aturanKlasemen": "menang_selisih_poin_h2h"
 }
