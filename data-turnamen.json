@@ -126,7 +126,7 @@
       "grup": "Grup 1",
       "idPasangan1": "g1-2",
       "idPasangan2": "g1-3",
-      "skorP1": 40,
+      "skorP1": 39,
       "skorP2": 42,
       "selesai": true,
       "keterangan": ""
@@ -517,6 +517,6 @@
       "keterangan": "Bye Grup 2: Suripto / Ryan 09"
     }
   ],
-  "waktuUpdate": "12.36.39 WIB",
+  "waktuUpdate": "12.37.02 WIB",
   "aturanKlasemen": "menang_selisih_poin_h2h"
 }
