@@ -126,9 +126,9 @@
       "grup": "Grup 1",
       "idPasangan1": "g1-2",
       "idPasangan2": "g1-3",
-      "skorP1": 39,
-      "skorP2": 42,
-      "selesai": true,
+      "skorP1": 0,
+      "skorP2": 0,
+      "selesai": false,
       "keterangan": ""
     },
     {
@@ -137,9 +137,9 @@
       "grup": "Grup 2",
       "idPasangan1": "g2-1",
       "idPasangan2": "g2-6",
-      "skorP1": 42,
-      "skorP2": 40,
-      "selesai": true,
+      "skorP1": 0,
+      "skorP2": 0,
+      "selesai": false,
       "keterangan": ""
     },
     {
@@ -159,9 +159,9 @@
       "grup": "Grup 2",
       "idPasangan1": "g2-2",
       "idPasangan2": "g2-5",
-      "skorP1": 42,
-      "skorP2": 39,
-      "selesai": true,
+      "skorP1": 0,
+      "skorP2": 0,
+      "selesai": false,
       "keterangan": ""
     },
     {
@@ -181,9 +181,9 @@
       "grup": "Grup 2",
       "idPasangan1": "g2-3",
       "idPasangan2": "g2-4",
-      "skorP1": 42,
-      "skorP2": 37,
-      "selesai": true,
+      "skorP1": 0,
+      "skorP2": 0,
+      "selesai": false,
       "keterangan": "Bye Grup 2: Deni / Nandar"
     },
     {
@@ -192,9 +192,9 @@
       "grup": "Grup 1",
       "idPasangan1": "g1-2",
       "idPasangan2": "g1-5",
-      "skorP1": 42,
-      "skorP2": 36,
-      "selesai": true,
+      "skorP1": 0,
+      "skorP2": 0,
+      "selesai": false,
       "keterangan": ""
     },
     {
@@ -335,9 +335,9 @@
       "grup": "Grup 2",
       "idPasangan1": "g2-5",
       "idPasangan2": "g2-3",
-      "skorP1": 42,
-      "skorP2": 39,
-      "selesai": true,
+      "skorP1": 0,
+      "skorP2": 0,
+      "selesai": false,
       "keterangan": ""
     },
     {
@@ -517,6 +517,6 @@
       "keterangan": "Bye Grup 2: Suripto / Ryan 09"
     }
   ],
-  "waktuUpdate": "13.32.29 WIB",
+  "waktuUpdate": "14.34.51 WIB",
   "aturanKlasemen": "menang_selisih_poin_h2h"
 }
