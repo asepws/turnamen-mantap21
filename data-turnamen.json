@@ -443,12 +443,12 @@
       "id": "p-30",
       "ronde": "Ronde 5",
       "grup": "Grup 2",
-      "idPasangan1": "g2-6",
-      "idPasangan2": "g2-7",
+      "idPasangan1": "g2-7",
+      "idPasangan2": "g2-2",
       "skorP1": 0,
       "skorP2": 0,
       "selesai": false,
-      "keterangan": "Bye Grup 2: Yoga / Rumli"
+      "keterangan": "Grup 2: Nowo / Muktiardi - Istirahat"
     },
     {
       "id": "p-31",
@@ -517,6 +517,6 @@
       "keterangan": "Bye Grup 2: Suripto / Ryan 09"
     }
   ],
-  "waktuUpdate": "15.02.33 WIB",
+  "waktuUpdate": "15.03.04 WIB",
   "aturanKlasemen": "menang_selisih_poin_h2h"
 }
