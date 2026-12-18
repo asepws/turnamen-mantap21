@@ -256,12 +256,12 @@
       "id": "p-12",
       "ronde": "Ronde 2",
       "grup": "Grup 2",
-      "idPasangan1": "g2-2",
-      "idPasangan2": "g2-3",
+      "idPasangan1": "g2-3",
+      "idPasangan2": "g2-4",
       "skorP1": 0,
       "skorP2": 0,
       "selesai": false,
-      "keterangan": "Bye Grup 2: Keling / Ali 05"
+      "keterangan": "Grup 2: Deni / Nandar - Istirahat"
     },
     {
       "id": "p-13",
@@ -517,6 +517,6 @@
       "keterangan": "Bye Grup 2: Suripto / Ryan 09"
     }
   ],
-  "waktuUpdate": "14.52.36 WIB",
+  "waktuUpdate": "14.53.12 WIB",
   "aturanKlasemen": "menang_selisih_poin_h2h"
 }
