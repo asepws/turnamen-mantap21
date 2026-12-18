@@ -498,8 +498,8 @@
       "id": "p-35",
       "ronde": "Ronde 7",
       "grup": "Grup 2",
-      "idPasangan1": "g2-3",
-      "idPasangan2": "g2-6",
+      "idPasangan1": "g2-4",
+      "idPasangan2": "g2-5",
       "skorP1": 0,
       "skorP2": 0,
       "selesai": false,
@@ -517,6 +517,6 @@
       "keterangan": "Bye Grup 2: Suripto / Ryan 09"
     }
   ],
-  "waktuUpdate": "15.04.13 WIB",
+  "waktuUpdate": "15.04.22 WIB",
   "aturanKlasemen": "menang_selisih_poin_h2h"
 }
