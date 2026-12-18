@@ -126,9 +126,9 @@
       "grup": "Grup 1",
       "idPasangan1": "g1-4",
       "idPasangan2": "g1-6",
-      "skorP1": 0,
-      "skorP2": 0,
-      "selesai": false,
+      "skorP1": 22,
+      "skorP2": 42,
+      "selesai": true,
       "keterangan": ""
     },
     {
@@ -517,6 +517,6 @@
       "keterangan": "Grup 2: Yoga / Rumli - Istirahat"
     }
   ],
-  "waktuUpdate": "22.35.43 WIB",
+  "waktuUpdate": "22.46.12 WIB",
   "aturanKlasemen": "menang_selisih_poin_h2h"
 }
