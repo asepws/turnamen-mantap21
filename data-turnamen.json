@@ -179,12 +179,12 @@
       "id": "p-4",
       "ronde": "Ronde 1",
       "grup": "Grup 2",
-      "idPasangan1": "g2-2",
-      "idPasangan2": "g2-5",
+      "idPasangan1": "g2-4",
+      "idPasangan2": "g2-6",
       "skorP1": 0,
       "skorP2": 0,
       "selesai": false,
-      "keterangan": ""
+      "keterangan": "Suripto / Ryan 09 - Istirahat"
     },
     {
       "id": "p-6",
@@ -517,6 +517,6 @@
       "keterangan": "Bye Grup 2: Suripto / Ryan 09"
     }
   ],
-  "waktuUpdate": "14.48.56 WIB",
+  "waktuUpdate": "14.50.23 WIB",
   "aturanKlasemen": "menang_selisih_poin_h2h"
 }
