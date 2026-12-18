@@ -319,22 +319,22 @@
       "keterangan": "Bye Grup 2: Nowo / Muktiardi"
     },
     {
-      "id": "p-19",
-      "ronde": "Ronde 4",
+      "id": "p-21",
+      "ronde": "Ronde 2",
       "grup": "Grup 1",
-      "idPasangan1": "g1-2",
-      "idPasangan2": "g1-4",
+      "idPasangan1": "g1-6",
+      "idPasangan2": "g1-1",
       "skorP1": 0,
       "skorP2": 0,
       "selesai": false,
       "keterangan": ""
     },
     {
-      "id": "p-21",
-      "ronde": "Ronde 2",
+      "id": "p-19",
+      "ronde": "Ronde 4",
       "grup": "Grup 1",
-      "idPasangan1": "g1-6",
-      "idPasangan2": "g1-1",
+      "idPasangan1": "g1-2",
+      "idPasangan2": "g1-4",
       "skorP1": 0,
       "skorP2": 0,
       "selesai": false,
@@ -517,6 +517,6 @@
       "keterangan": "Bye Grup 2: Suripto / Ryan 09"
     }
   ],
-  "waktuUpdate": "14.38.57 WIB",
+  "waktuUpdate": "14.39.00 WIB",
   "aturanKlasemen": "menang_selisih_poin_h2h"
 }
