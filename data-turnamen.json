@@ -342,7 +342,7 @@
     },
     {
       "id": "p-21",
-      "ronde": "Ronde 4",
+      "ronde": "Ronde 2",
       "grup": "Grup 1",
       "idPasangan1": "g1-6",
       "idPasangan2": "g1-1",
@@ -517,6 +517,6 @@
       "keterangan": "Bye Grup 2: Suripto / Ryan 09"
     }
   ],
-  "waktuUpdate": "14.38.06 WIB",
+  "waktuUpdate": "14.38.49 WIB",
   "aturanKlasemen": "menang_selisih_poin_h2h"
 }
