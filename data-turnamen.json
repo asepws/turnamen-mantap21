@@ -388,8 +388,8 @@
       "id": "p-25",
       "ronde": "Ronde 5",
       "grup": "Grup 1",
-      "idPasangan1": "g1-2",
-      "idPasangan2": "g1-1",
+      "idPasangan1": "g1-6",
+      "idPasangan2": "g1-5",
       "skorP1": 0,
       "skorP2": 0,
       "selesai": false,
@@ -517,6 +517,6 @@
       "keterangan": "Bye Grup 2: Suripto / Ryan 09"
     }
   ],
-  "waktuUpdate": "14.47.29 WIB",
+  "waktuUpdate": "14.47.50 WIB",
   "aturanKlasemen": "menang_selisih_poin_h2h"
 }
