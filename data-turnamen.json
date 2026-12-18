@@ -377,12 +377,12 @@
       "id": "p-24",
       "ronde": "Ronde 4",
       "grup": "Grup 2",
-      "idPasangan1": "g2-7",
-      "idPasangan2": "g2-2",
+      "idPasangan1": "g2-5",
+      "idPasangan2": "g2-3",
       "skorP1": 0,
       "skorP2": 0,
       "selesai": false,
-      "keterangan": "Grup 2: Nowo / Muktiardi - Istirahat"
+      "keterangan": "Grup 2: Tono / Neko - Istirahat"
     },
     {
       "id": "p-25",
@@ -517,6 +517,6 @@
       "keterangan": "Bye Grup 2: Suripto / Ryan 09"
     }
   ],
-  "waktuUpdate": "15.00.57 WIB",
+  "waktuUpdate": "15.01.57 WIB",
   "aturanKlasemen": "menang_selisih_poin_h2h"
 }
