@@ -501,13 +501,13 @@
       "ronde": "Ronde 7",
       "grup": "Grup 2",
       "idPasangan1": "g2-6",
-      "idPasangan2": "g2-7",
+      "idPasangan2": "",
       "skorP1": 0,
       "skorP2": 0,
       "selesai": false,
-      "keterangan": "Grup 2: Yoga / Rumli - Istirahat"
+      "keterangan": ""
     }
   ],
-  "waktuUpdate": "11.11.42 WIB",
+  "waktuUpdate": "11.11.55 WIB",
   "aturanKlasemen": "menang_selisih_poin_h2h"
 }
