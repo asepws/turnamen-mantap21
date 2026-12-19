@@ -467,12 +467,12 @@
       "id": "p-33",
       "ronde": "Ronde 6",
       "grup": "Grup 2",
-      "idPasangan1": "g2-7",
+      "idPasangan1": "",
       "idPasangan2": "g2-5",
       "skorP1": 0,
       "skorP2": 0,
       "selesai": false,
-      "keterangan": "Grup 2: Keling / Ali 05 - Istirahat"
+      "keterangan": ""
     },
     {
       "id": "p-34",
@@ -508,6 +508,6 @@
       "keterangan": ""
     }
   ],
-  "waktuUpdate": "11.12.11 WIB",
+  "waktuUpdate": "11.12.23 WIB",
   "aturanKlasemen": "menang_selisih_poin_h2h"
 }
