@@ -1,5 +1,5 @@
 {
-  "namaTurnamen": "Turnamen Badminto Mantap 21 Jilid.2",
+  "namaTurnamen": "Turnamen Badminton Mantap 21 Jilid.2",
   "daftarPeserta": [
     {
       "id": "g1-1",
@@ -161,17 +161,6 @@
       "grup": "Grup 1",
       "idPasangan1": "g1-6",
       "idPasangan2": "g1-1",
-      "skorP1": 0,
-      "skorP2": 0,
-      "selesai": false,
-      "keterangan": ""
-    },
-    {
-      "id": "p-4",
-      "ronde": "Ronde 1",
-      "grup": "Grup 2",
-      "idPasangan1": "g2-3",
-      "idPasangan2": "g2-7",
       "skorP1": 0,
       "skorP2": 0,
       "selesai": false,
@@ -508,6 +497,6 @@
       "keterangan": ""
     }
   ],
-  "waktuUpdate": "11.50.04 WIB",
+  "waktuUpdate": "12.12.14 WIB",
   "aturanKlasemen": "menang_selisih_poin_h2h"
 }
