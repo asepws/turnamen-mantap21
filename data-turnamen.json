@@ -214,7 +214,7 @@
       "id": "p-10",
       "ronde": "Ronde 2",
       "grup": "Grup 2",
-      "idPasangan1": "g2-2",
+      "idPasangan1": "g2-1",
       "idPasangan2": "g2-6",
       "skorP1": 0,
       "skorP2": 0,
@@ -453,6 +453,6 @@
       "selesai": false
     }
   ],
-  "waktuUpdate": "12.18.43 WIB",
+  "waktuUpdate": "12.19.41 WIB",
   "aturanKlasemen": "menang_selisih_poin_h2h"
 }
