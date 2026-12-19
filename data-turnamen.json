@@ -1,5 +1,5 @@
 {
-  "namaTurnamen": "Turnamen Badminton PB. Mantap 21 Jil",
+  "namaTurnamen": "Turnamen PB. Mantap 21 Jil",
   "daftarPeserta": [
     {
       "id": "g1-1",
@@ -508,6 +508,6 @@
       "keterangan": ""
     }
   ],
-  "waktuUpdate": "11.49.11 WIB",
+  "waktuUpdate": "11.49.27 WIB",
   "aturanKlasemen": "menang_selisih_poin_h2h"
 }
