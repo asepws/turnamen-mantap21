@@ -440,19 +440,8 @@
       "skorP2": 0,
       "selesai": false,
       "keterangan": ""
-    },
-    {
-      "id": "p-36",
-      "ronde": "Ronde 7",
-      "grup": "Grup 2",
-      "idPasangan1": "g2-6",
-      "idPasangan2": "",
-      "skorP1": 0,
-      "skorP2": 0,
-      "selesai": false,
-      "keterangan": ""
     }
   ],
-  "waktuUpdate": "12.16.01 WIB",
+  "waktuUpdate": "12.16.10 WIB",
   "aturanKlasemen": "menang_selisih_poin_h2h"
 }
