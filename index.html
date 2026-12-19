@@ -49,17 +49,17 @@
 <body>
   <div class="container">
     <header>
-      <h1 id="judulTurnamen">ðŸ¸ Memuat Data Turnamen...</h1>
+      <h1 id="judulTurnamen">🏸 Memuat Data Turnamen...</h1>
       <p id="subJudul">Mode Publik (Viewer Only)</p>
       <div class="info-waktu" id="infoWaktu">Memeriksa waktu pembaruan...</div>
     </header>
 
-    <button class="refresh-btn" id="btnRefresh" onclick="muatData(true)">ðŸ”„ Muat Ulang Skor Terbaru</button>
+    <button class="refresh-btn" id="btnRefresh" onclick="muatData(true)">🔄 Muat Ulang Skor Terbaru</button>
     <div class="status-cek" id="statusCek"></div>
 
     <div class="tabs">
-      <button class="tab-btn active" onclick="bukaTab('klasemen', this)">ðŸ“Š Klasemen</button>
-      <button class="tab-btn" onclick="bukaTab('jadwal', this)">ðŸ“… Jadwal & Hasil</button>
+      <button class="tab-btn active" onclick="bukaTab('klasemen', this)">📊 Klasemen</button>
+      <button class="tab-btn" onclick="bukaTab('jadwal', this)">📅 Jadwal & Hasil</button>
     </div>
     <div id="tab-klasemen"></div>
     <div id="tab-jadwal" style="display:none;"></div>
@@ -72,10 +72,10 @@
     let jejakDataTerakhir = '';
 
     const LABEL_ATURAN_KLASEMEN = {
-      menang_selisih_poin_h2h: 'Urutan Prioritas: <strong>1. Jumlah Menang</strong> â†’ <strong>2. Selisih Poin</strong> â†’ <strong>3. Poin Masuk</strong> â†’ <strong>4. H2H</strong>',
-      menang_poin_selisih_h2h: 'Urutan Prioritas: <strong>1. Jumlah Menang</strong> â†’ <strong>2. Poin Masuk</strong> â†’ <strong>3. Selisih Poin</strong> â†’ <strong>4. H2H</strong>',
-      menang_poin_selisih: 'Urutan Prioritas: <strong>1. Jumlah Menang</strong> â†’ <strong>2. Poin Masuk</strong> â†’ <strong>3. Selisih Poin</strong>',
-      menang_poin: 'Urutan Prioritas: <strong>1. Jumlah Menang</strong> â†’ <strong>2. Poin Masuk</strong>'
+      menang_selisih_poin_h2h: 'Urutan Prioritas: <strong>1. Jumlah Menang</strong> → <strong>2. Selisih Poin</strong> → <strong>3. Poin Masuk</strong> → <strong>4. H2H</strong>',
+      menang_poin_selisih_h2h: 'Urutan Prioritas: <strong>1. Jumlah Menang</strong> → <strong>2. Poin Masuk</strong> → <strong>3. Selisih Poin</strong> → <strong>4. H2H</strong>',
+      menang_poin_selisih: 'Urutan Prioritas: <strong>1. Jumlah Menang</strong> → <strong>2. Poin Masuk</strong> → <strong>3. Selisih Poin</strong>',
+      menang_poin: 'Urutan Prioritas: <strong>1. Jumlah Menang</strong> → <strong>2. Poin Masuk</strong>'
     };
 
     function getAturanKlasemen(data) {
@@ -112,7 +112,6 @@
 
     function buatJejakData(data) {
       return JSON.stringify({
-        n: data.namaTurnamen || '',
         w: data.waktuUpdate || '',
         a: data.aturanKlasemen || 'menang_selisih_poin',
         j: (data.jadwalPartai || []).map(p => [p.id, p.skorP1, p.skorP2, p.selesai]),
@@ -130,7 +129,7 @@
 
       if (dariTombol) {
         btn.disabled = true;
-        btn.textContent = 'â³ Mengambil data terbaru...';
+        btn.textContent = '⏳ Mengambil data terbaru...';
         statusEl.textContent = '';
       }
 
@@ -150,27 +149,27 @@
 
         if (dariTombol) {
           if (adaPerubahan) {
-            btn.textContent = 'ðŸŽ‰ Skor Baru Berhasil Dimuat!';
+            btn.textContent = '🎉 Skor Baru Berhasil Dimuat!';
             btn.style.background = '#22c55e';
             statusEl.textContent = 'Data klasemen dan jadwal telah diperbarui.';
           } else {
-            btn.textContent = 'âœ… Data Sudah Paling Baru';
-            statusEl.textContent = 'Belum ada perubahan skor baru di server (jika baru disimpan panitia, tunggu Â±45 detik lalu coba lagi).';
+            btn.textContent = '✅ Data Sudah Paling Baru';
+            statusEl.textContent = 'Belum ada perubahan skor baru di server (jika baru disimpan panitia, tunggu ±45 detik lalu coba lagi).';
           }
           setTimeout(() => {
-            btn.textContent = 'ðŸ”„ Muat Ulang Skor Terbaru';
+            btn.textContent = '🔄 Muat Ulang Skor Terbaru';
             btn.style.background = '#0ea5e9';
             btn.disabled = false;
           }, 2200);
         }
       } catch (e) {
-        document.getElementById('judulTurnamen').textContent = 'ðŸ¸ Menunggu Data Turnamen...';
+        document.getElementById('judulTurnamen').textContent = '🏸 Menunggu Data Turnamen...';
         document.getElementById('infoWaktu').textContent = 'Belum ada data tersinkron di server.';
         if (dariTombol) {
-          btn.textContent = 'âš ï¸ Gagal Memuat Data';
+          btn.textContent = '⚠️ Gagal Memuat Data';
           statusEl.textContent = 'Periksa koneksi internet Anda lalu coba lagi.';
           setTimeout(() => {
-            btn.textContent = 'ðŸ”„ Muat Ulang Skor Terbaru';
+            btn.textContent = '🔄 Muat Ulang Skor Terbaru';
             btn.disabled = false;
           }, 2200);
         }
@@ -179,7 +178,7 @@
 
     function renderSemua(data) {
       document.title = data.namaTurnamen || 'Klasemen Turnamen';
-      document.getElementById('judulTurnamen').textContent = 'ðŸ¸ ' + (data.namaTurnamen || 'Turnamen Badminton');
+      document.getElementById('judulTurnamen').textContent = '🏸 ' + (data.namaTurnamen || 'Turnamen Badminton');
       document.getElementById('subJudul').textContent = 'Mode Publik (Viewer Only)';
 
       const aturan = getAturanKlasemen(data);
@@ -256,7 +255,7 @@
 
         return `
           <div class="card">
-            <h3>ðŸ† KLASEMEN ${namaGrup.toUpperCase()}</h3>
+            <h3>🏆 KLASEMEN ${namaGrup.toUpperCase()}</h3>
             <div class="info-prioritas">${teksPrioritas}</div>
             <div class="table-wrap">
               <table>
@@ -275,7 +274,7 @@
         return `
           <div class="match-card ${pt.selesai ? 'selesai' : ''}">
             <div class="match-top">
-              <span>#${idx + 1} Â· ${pt.ronde} Â· ${pt.grup}</span>
+              <span>#${idx + 1} · ${pt.ronde} · ${pt.grup}</span>
               <span class="badge ${pt.selesai ? 'done' : 'wait'}">${pt.selesai ? 'SELESAI' : 'JADWAL'}</span>
             </div>
             <div class="match-body">
@@ -283,7 +282,7 @@
               <div class="score-box">${pt.selesai ? s1 + ' - ' + s2 : 'VS'}</div>
               <div class="team right ${pt.selesai && s2 > s1 ? 'pemenang' : ''}">${mapPeserta[pt.idPasangan2] || '-'}</div>
             </div>
-            ${pt.keterangan ? `<div class="match-note">â„¹ï¸ ${pt.keterangan}</div>` : ''}
+            ${pt.keterangan ? `<div class="match-note">ℹ️ ${pt.keterangan}</div>` : ''}
           </div>
         `;
       }).join('');
@@ -296,8 +295,8 @@
     const tahunSekarang = new Date().getFullYear();
     const elTahun = document.getElementById("tahun-copyright");
     if (elTahun) {
-      elTahun.textContent = tahunSekarang > tahunRilis ? `${tahunRilis}â€“${tahunSekarang}` : `${tahunRilis}`;
+      elTahun.textContent = tahunSekarang > tahunRilis ? `${tahunRilis}–${tahunSekarang}` : `${tahunRilis}`;
     }
   </script>
 </body>
-</html> 
+</html>
