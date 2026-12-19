@@ -434,12 +434,12 @@
       "id": "p-30",
       "ronde": "Ronde 5",
       "grup": "Grup 2",
-      "idPasangan1": "g2-7",
+      "idPasangan1": "",
       "idPasangan2": "g2-2",
       "skorP1": 0,
       "skorP2": 0,
       "selesai": false,
-      "keterangan": "Grup 2: Nowo / Muktiardi - Istirahat"
+      "keterangan": ""
     },
     {
       "id": "p-31",
@@ -508,6 +508,6 @@
       "keterangan": ""
     }
   ],
-  "waktuUpdate": "11.11.55 WIB",
+  "waktuUpdate": "11.12.11 WIB",
   "aturanKlasemen": "menang_selisih_poin_h2h"
 }
