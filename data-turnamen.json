@@ -1,5 +1,5 @@
 {
-  "namaTurnamen": "Turnamen PB. Mantap 21 Jilid.2",
+  "namaTurnamen": "Turnamen InerPB. Mantap 21 Jilid.2",
   "daftarPeserta": [
     {
       "id": "g1-1",
@@ -508,6 +508,6 @@
       "keterangan": ""
     }
   ],
-  "waktuUpdate": "11.49.32 WIB",
+  "waktuUpdate": "11.49.39 WIB",
   "aturanKlasemen": "menang_selisih_poin_h2h"
 }
