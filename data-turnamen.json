@@ -186,7 +186,7 @@
       "skorP1": 0,
       "skorP2": 0,
       "selesai": false,
-      "keterangan": "Grup 2: Suripto / Ryan 09 - Istirahat"
+      "keterangan": ""
     },
     {
       "id": "p-7",
@@ -508,6 +508,6 @@
       "keterangan": "Grup 2: Yoga / Rumli - Istirahat"
     }
   ],
-  "waktuUpdate": "11.08.40 WIB",
+  "waktuUpdate": "11.11.21 WIB",
   "aturanKlasemen": "menang_selisih_poin_h2h"
 }
