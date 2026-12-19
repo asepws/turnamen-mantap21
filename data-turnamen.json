@@ -291,7 +291,7 @@
       "id": "p-18",
       "ronde": "Ronde 3",
       "grup": "Grup 2",
-      "idPasangan1": "g2-2",
+      "idPasangan1": "g2-4",
       "idPasangan2": "g2-3",
       "skorP1": 0,
       "skorP2": 0,
@@ -464,6 +464,6 @@
       "selesai": false
     }
   ],
-  "waktuUpdate": "12.21.40 WIB",
+  "waktuUpdate": "12.21.53 WIB",
   "aturanKlasemen": "menang_selisih_poin_h2h"
 }
