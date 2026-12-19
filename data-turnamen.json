@@ -1,5 +1,5 @@
 {
-  "namaTurnamen": "TURNAMEN BADMINTON MANTAP 21",
+  "namaTurnamen": "Badminton Internal PB. Mantap 21 Jil",
   "daftarPeserta": [
     {
       "id": "g1-1",
@@ -508,6 +508,6 @@
       "keterangan": ""
     }
   ],
-  "waktuUpdate": "11.33.04 WIB",
+  "waktuUpdate": "11.48.54 WIB",
   "aturanKlasemen": "menang_selisih_poin_h2h"
 }
