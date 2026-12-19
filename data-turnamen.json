@@ -22,7 +22,7 @@
     {
       "id": "g1-3",
       "grup": "Grup 1",
-      "nama": "Patno / Lily",
+      "nama": "Tono / Necho",
       "koreksiMenang": 0,
       "koreksiKalah": 0,
       "koreksiPoinMasuk": 0,
@@ -67,7 +67,7 @@
     {
       "id": "g2-2",
       "grup": "Grup 2",
-      "nama": "Tono / Neko",
+      "nama": "Yoga / Rumli",
       "koreksiMenang": 0,
       "koreksiKalah": 0,
       "koreksiPoinMasuk": 0,
@@ -76,7 +76,7 @@
     {
       "id": "g2-3",
       "grup": "Grup 2",
-      "nama": "Yoga / Rumli",
+      "nama": "Tri Wijaya / Anam",
       "koreksiMenang": 0,
       "koreksiKalah": 0,
       "koreksiPoinMasuk": 0,
@@ -85,7 +85,7 @@
     {
       "id": "g2-4",
       "grup": "Grup 2",
-      "nama": "Tri Wijaya / Anam",
+      "nama": "Nowo / Muktiardi",
       "koreksiMenang": 0,
       "koreksiKalah": 0,
       "koreksiPoinMasuk": 0,
@@ -94,15 +94,6 @@
     {
       "id": "g2-5",
       "grup": "Grup 2",
-      "nama": "Nowo / Muktiardi",
-      "koreksiMenang": 0,
-      "koreksiKalah": 0,
-      "koreksiPoinMasuk": 0,
-      "koreksiPoinKeluar": 0
-    },
-    {
-      "id": "g2-6",
-      "grup": "Grup 2",
       "nama": "Keling / Ali 05",
       "koreksiMenang": 0,
       "koreksiKalah": 0,
@@ -110,7 +101,7 @@
       "koreksiPoinKeluar": 0
     },
     {
-      "id": "g2-7",
+      "id": "g2-6",
       "grup": "Grup 2",
       "nama": "Deni / Nandar",
       "koreksiMenang": 0,
@@ -382,7 +373,7 @@
       "skorP1": 0,
       "skorP2": 0,
       "selesai": false,
-      "keterangan": "Grup 2: Tono / Neko - Istirahat"
+      "keterangan": ""
     },
     {
       "id": "p-25",
@@ -517,6 +508,6 @@
       "keterangan": "Grup 2: Yoga / Rumli - Istirahat"
     }
   ],
-  "waktuUpdate": "09.46.40 WIB",
+  "waktuUpdate": "11.08.40 WIB",
   "aturanKlasemen": "menang_selisih_poin_h2h"
 }
