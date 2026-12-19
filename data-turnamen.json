@@ -314,7 +314,7 @@
       "ronde": "Ronde 4",
       "grup": "Grup 2",
       "idPasangan1": "g2-1",
-      "idPasangan2": "g2-6",
+      "idPasangan2": "g2-2",
       "skorP1": 0,
       "skorP2": 0,
       "selesai": false,
@@ -464,6 +464,6 @@
       "selesai": false
     }
   ],
-  "waktuUpdate": "12.21.53 WIB",
+  "waktuUpdate": "12.22.20 WIB",
   "aturanKlasemen": "menang_selisih_poin_h2h"
 }
