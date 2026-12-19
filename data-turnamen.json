@@ -252,7 +252,7 @@
       "skorP1": 0,
       "skorP2": 0,
       "selesai": false,
-      "keterangan": "Grup 2: Deni / Nandar - Istirahat"
+      "keterangan": ""
     },
     {
       "id": "p-13",
@@ -508,6 +508,6 @@
       "keterangan": "Grup 2: Yoga / Rumli - Istirahat"
     }
   ],
-  "waktuUpdate": "11.11.21 WIB",
+  "waktuUpdate": "11.11.32 WIB",
   "aturanKlasemen": "menang_selisih_poin_h2h"
 }
