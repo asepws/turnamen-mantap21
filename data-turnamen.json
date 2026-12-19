@@ -420,17 +420,6 @@
       "keterangan": ""
     },
     {
-      "id": "p-33",
-      "ronde": "Ronde 6",
-      "grup": "Grup 2",
-      "idPasangan1": "",
-      "idPasangan2": "g2-5",
-      "skorP1": 0,
-      "skorP2": 0,
-      "selesai": false,
-      "keterangan": ""
-    },
-    {
       "id": "p-34",
       "ronde": "Ronde 7",
       "grup": "Grup 2",
@@ -464,6 +453,6 @@
       "keterangan": ""
     }
   ],
-  "waktuUpdate": "12.15.47 WIB",
+  "waktuUpdate": "12.16.01 WIB",
   "aturanKlasemen": "menang_selisih_poin_h2h"
 }
