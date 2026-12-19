@@ -1,5 +1,5 @@
 {
-  "namaTurnamen": "Turnamen Badminton Mantap 21",
+  "namaTurnamen": "Turnamen Badminton Mantap 21 Jilid",
   "daftarPeserta": [
     {
       "id": "g1-1",
@@ -486,6 +486,6 @@
       "selesai": false
     }
   ],
-  "waktuUpdate": "00.14.01 WIB",
+  "waktuUpdate": "00.14.04 WIB",
   "aturanKlasemen": "menang_selisih_poin_h2h"
 }
