@@ -1,1035 +1,3 @@
-
-Library
-Images
-Scheduled
-Customize
-
-More
-New notebook
-Skor Badminton Poin 42
-Adopsi sistem Turnamen skor42 ke skorbadminton
-Revisi Aplikasi Skor Badminton
-All notebooks
-Jadwal Pertandingan Badminton Ganda
-Blokir Akses Remote Badminton
-Panduan Instalasi Dyad + API Key google
-Ide Ikon Badminton Skor
-Pembuatan Video Lirik Lagu Resah
-Pembuatan Video Ilustrasi Lagu
-Mitos AI App Builder Gratis Tanpa Batas
-Perbaikan Foto Dokumen Lecek
-Perbaikan Foto Catatan Lecek
-Restorasi Digital Sales Invoice
-Cara Memperbaiki Suara Video HP
-bisakah foto ke 1 digabung ke foto ke 2, karena foto ke 1 memang sebenarnya rumah yang ada disebelah kiri rumah yang foto ke 2
-Transkripsi Rapor Siswa SMP Negeri 19 Bekasi
-Permintaan Penghilangan Background Ditolak
-Hapus Guratan, Ganti Latar Belakang Artistik
-Creative Project Ideas for You
-Starter Elektrik Revo Absolute Bermasalah
-Desain Kartu Ucapan Islami Romantis
-Prompt AI untuk Cover Lagu Berbeda
-change this bus color into rainbow
-Conversation with Gemini
-untuk menambah atau merubah database daftar nama pemain yg tidak ada dalam daftar di file turnamen, gimana?
-
-Berdasarkan struktur file proyek turnamen Anda, seluruh database daftar nama pemain disimpan di file data-turnamen.json (dengan cadangan template awal di data-turnamen-awal.js).
-
-Ada dua cara untuk mengubah atau menambah nama pemain, tergantung kebutuhan Anda:
-
-1. Cara Mengubah Nama Pemain yang Sudah Ada (Lewat turnamen.html)
-Jika hanya ada pemain pengganti di hari-H atau salah ketik nama pada pasangan yang sudah terdaftar di Grup 1 atau Grup 2, Anda tidak perlu membuka kode sama sekali:
-
-Buka halaman turnamen.html, lalu masuk ke Mode Panitia dengan mengklik tombol gembok 🔒 Mode Publik dan memasukkan PIN Panitia Anda.
-
-Buka tab Klasemen Grup 1 atau Klasemen Grup 2.
-
-Klik tombol ✏️ Edit pada baris pasangan yang ingin diganti, ubah namanya (format: Pemain 1 / Pemain 2), lalu klik 💾 Simpan Perubahan.
-
-Verification: Nama baru langsung berubah di tabel klasemen dan otomatis memperbarui seluruh jadwal partai yang melibatkan pasangan tersebut, sekaligus tersimpan permanen ke data-turnamen.json di server.
-
-2. Cara Menambah Pasangan Baru ke Database (Di Luar Daftar yang Ada)
-Saat ini, antarmuka turnamen.html hanya menyediakan tombol tambah/edit untuk Jadwal Partai (➕ Tambah Partai) dan Edit nama peserta yang sudah ada—belum ada tombol khusus untuk menambah baris pasangan baru langsung dari browser. Untuk menambah pasangan baru (misalnya menambah peserta menjadi 14 pasang), Anda harus menambahkannya langsung ke file database di server:
-
-Hentikan server Node.js di terminal dengan menekan Ctrl + C.
-
-Buka file data-turnamen.json (jika sudah pernah jalan) atau data-turnamen-awal.js (jika Anda berencana mereset ulang dari awal) menggunakan Notepad atau VS Code.
-
-Cari bagian "daftarPeserta": [ ... ], lalu tambahkan baris pasangan baru dengan id yang unik (misalnya 'g1-7' untuk Grup 1 atau 'g2-8' untuk Grup 2):
-
-JSON
-
-Tree
-
-Code
-{
-  "id": "g1-7",
-  "grup": "Grup 1",
-  "nama": "Budi / Andi",
-  "koreksiMenang": 0,
-  "koreksiKalah": 0,
-  "koreksiPoinMasuk": 0,
-  "koreksiPoinKeluar": 0
-}
-(Pastikan ada tanda koma , di akhir baris objek peserta sebelumnya agar format JSON tidak error.)
-
-Simpan file (Ctrl + S), lalu jalankan ulang server dengan perintah node server42.js.
-
-Buka turnamen.html dan tekan Ctrl + F5 (Hard Refresh).
-
-Verification: Pasangan baru tersebut langsung muncul di tabel klasemen grupnya dan otomatis tersedia di menu dropdown saat Anda menekan ➕ Tambah Partai.
-
-bisa tidak di modifikasi file turnamen, di mode admin, untuk kebutuhan tambah/edit/hapus nama pemain dan nama grup. jadi dengan begitu bisa juga untuk memindahkan/mengubah/menghapus nama/pasangan dari grup 1 nya ke grup lain
-
-Bisa banget. Fitur Tambah, Edit, Pindah Grup, dan Hapus Peserta (serta ubah nama grup) bisa ditambahkan langsung ke Mode Panitia di turnamen.html tanpa perlu mengubah server42.js, karena seluruh perubahan dataTurnamen.daftarPeserta otomatis tersimpan lewat endpoint POST /api/turnamen yang sudah ada.
-
-Berikut panduan lengkap untuk memodifikasi turnamen.html agar panitia bisa mengelola peserta dan memindahkan pasangan antar grup langsung dari layar:
-
-1. Tambahkan Tombol ➕ Tambah Peserta di Header Mode Panitia
-Di dalam <div class="aksi-header"> pada turnamen.html, tepat di sebelah tombol ➕ Tambah Match, tambahkan satu tombol baru:
-
-HTML
-<button class="tombol tombol-tambah khusus-panitia" onclick="bukaModalTambahPeserta()">➕ Tambah Peserta</button>
-2. Perbarui Modal Edit Peserta agar Bisa Tambah, Pindah Grup, & Hapus
-Cari modal edit peserta di turnamen.html (yang saat ini dipakai oleh bukaModalEditPeserta), lalu tambahkan pilihan dropdown Grup (<select id="inputGrupPeserta">) serta tombol Hapus Peserta:
-
-HTML
-<!-- Tambahkan di dalam form modal peserta -->
-<label>Grup</label>
-<select id="inputGrupPeserta">
-  <option value="Grup 1">Grup 1</option>
-  <option value="Grup 2">Grup 2</option>
-</select>
-
-<!-- Pada bagian tombol bawah modal -->
-<div class="aksi-modal">
-  <button type="button" class="tombol-hapus-modal" id="btnHapusPeserta" onclick="hapusPeserta()">🗑️ Hapus Peserta</button>
-  <button type="button" onclick="tutupModalPeserta()">Batal</button>
-  <button type="button" onclick="simpanPeserta()">💾 Simpan</button>
-</div>
-(Jika Anda ingin bisa mengetik nama grup bebas selain Grup 1 / Grup 2, ganti <select> di atas dengan <input type="text" id="inputGrupPeserta" list="daftarGrup">.)
-
-3. Tambahkan Fungsi JavaScript untuk Tambah, Edit, Pindah Grup, & Hapus
-Di dalam tag <script> pada turnamen.html, gunakan fungsi berikut untuk menangani logika peserta dan sinkronisasi otomatis ke jadwal pertandingan:
-
-JavaScript
-let idPesertaDiedit = null;
-
-function bukaModalTambahPeserta() {
-  idPesertaDiedit = null;
-  document.getElementById('judulModalPeserta').textContent = '➕ Tambah Peserta Baru';
-  document.getElementById('inputNamaPeserta').value = '';
-  document.getElementById('inputGrupPeserta').value = 'Grup 1';
-  document.getElementById('btnHapusPeserta').style.display = 'none';
-  document.getElementById('modalEditPeserta').classList.add('tampil');
-}
-
-function bukaModalEditPeserta(id) {
-  const p = dataTurnamen.daftarPeserta.find(x => x.id === id);
-  if (!p) return;
-  idPesertaDiedit = id;
-  document.getElementById('judulModalPeserta').textContent = '✏️ Edit / Pindah Peserta';
-  document.getElementById('inputNamaPeserta').value = p.nama;
-  document.getElementById('inputGrupPeserta').value = p.grup;
-  document.getElementById('btnHapusPeserta').style.display = 'inline-block';
-  document.getElementById('modalEditPeserta').classList.add('tampil');
-}
-
-async function simpanPeserta() {
-  const nama = document.getElementById('inputNamaPeserta').value.trim();
-  const grupBaru = document.getElementById('inputGrupPeserta').value.trim();
-  if (!nama || !grupBaru) {
-    tampilkanPesan('⚠️ Nama pemain dan grup wajib diisi');
-    return;
-  }
-
-  if (idPesertaDiedit) {
-    const p = dataTurnamen.daftarPeserta.find(x => x.id === idPesertaDiedit);
-    if (!p) return;
-    const grupLama = p.grup;
-    p.nama = nama;
-    p.grup = grupBaru;
-
-    // Jika pasangan dipindahkan ke grup lain, beri peringatan untuk cek jadwal
-    if (grupLama !== grupBaru) {
-      const adaJadwal = dataTurnamen.jadwalPartai.some(
-        pt => pt.idPasangan1 === p.id || pt.idPasangan2 === p.id
-      );
-      if (adaJadwal) {
-        alert(`"${nama}" dipindahkan dari ${grupLama} ke ${grupBaru}. Harap cek/sesuaikan jadwal partai lama yang masih melibatkan pasangan ini.`);
-      }
-    }
-  } else {
-    // Buat ID unik otomatis untuk peserta baru
-    const prefix = grupBaru.toLowerCase().replace(/\s+/g, '');
-    const idBaru = `${prefix}-${Date.now()}`;
-    dataTurnamen.daftarPeserta.push({
-      id: idBaru,
-      grup: grupBaru,
-      nama: nama,
-      koreksiMenang: 0,
-      koreksiKalah: 0,
-      koreksiPoinMasuk: 0,
-      koreksiPoinKeluar: 0
-    });
-  }
-
-  tutupModalPeserta();
-  await simpanDataTurnamenKeServer();
-  tampilkanPesan('✅ Data peserta berhasil disimpan');
-}
-
-async function hapusPeserta() {
-  if (!idPesertaDiedit) return;
-  const p = dataTurnamen.daftarPeserta.find(x => x.id === idPesertaDiedit);
-  if (!p) return;
-
-  const jadwalTerkait = dataTurnamen.jadwalPartai.filter(
-    pt => pt.idPasangan1 === p.id || pt.idPasangan2 === p.id
-  );
-
-  let pesan = `Hapus pasangan "${p.nama}" dari ${p.grup}?`;
-  if (jadwalTerkait.length > 0) {
-    pesan += `\n\n⚠️ Terdapat ${jadwalTerkait.length} jadwal partai yang melibatkan pasangan ini. Jadwal tersebut juga akan ikut dihapus agar klasemen tidak error.`;
-  }
-  if (!confirm(pesan)) return;
-
-  dataTurnamen.daftarPeserta = dataTurnamen.daftarPeserta.filter(x => x.id !== p.id);
-  dataTurnamen.jadwalPartai = dataTurnamen.jadwalPartai.filter(
-    pt => pt.idPasangan1 !== p.id && pt.idPasangan2 !== p.id
-  );
-
-  tutupModalPeserta();
-  await simpanDataTurnamenKeServer();
-  tampilkanPesan(`🗑️ "${p.nama}" berhasil dihapus`);
-}
-Catatan Penting Saat Memindahkan atau Menghapus Peserta
-Pindah Grup: Jika pasangan yang dipindahkan dari Grup 1 ke Grup 2 sudah punya jadwal partai, jadwal lamanya di jadwalPartai masih tercatat di grup sebelumnya—Anda perlu mengedit atau menghapus jadwal lama tersebut dari tab Jadwal, lalu membuat jadwal baru untuk grup tujuannya.
-
-Sinkronisasi ke GitHub / Apps Script: Karena index.html dan appscript-google.js membaca dataTurnamen.daftarPeserta secara dinamis, perubahan nama, tambah, maupun hapus peserta akan otomatis ikut tampil di halaman publik setelah server melakukan sinkronisasi. Namun jika Anda membuat nama grup baru (misalnya Grup 3), bagian render di index.html dan appscript-google.js juga perlu ditambah agar menampilkan tabel grup baru tersebut, karena saat ini keduanya masih memanggil buatTabelGrup('Grup 1') + buatTabelGrup('Grup 2').
-
-Apakah Anda ingin saya buatkan juga potongan kode supaya index.html dan turnamen.html otomatis mendeteksi dan menampilkan berapa pun jumlah grup (termasuk Grup 3 atau nama grup kustom)?
-
-stop dulu.. gak jelas,
-
-<!-- Tambahkan di dalam form modal peserta -->
-
-<label>Grup</label>
-
-<select id="inputGrupPeserta">
-
-<option value="Grup 1">Grup 1</option>
-
-<option value="Grup 2">Grup 2</option>
-
-</select>
-
-
-
-<!-- Pada bagian tombol bawah modal -->
-
-<div class="aksi-modal">
-
-<button type="button" class="tombol-hapus-modal" id="btnHapusPeserta" onclick="hapusPeserta()">🗑️ Hapus Peserta</button>
-
-<button type="button" onclick="tutupModalPeserta()">Batal</button>
-
-<button type="button" onclick="simpanPeserta()">💾 Simpan</button>
-
-</div>
-
-ini dimana?
-
-Maaf, penjelasan sebelumnya kurang tepat sasaran karena tidak menunjuk baris persisnya. Potongan kode itu ada di file turnamen.html pada bagian HTML (di atas tag <script>), tepatnya di dalam kotak modal edit peserta (id="modalEditPeserta").
-
-Buka turnamen.html, tekan Ctrl + F, lalu cari id="modalEditPeserta". Di dalamnya ada struktur <div class="isi-modal"> dan <div class="kaki-modal"> (sesuai CSS Anda yang memakai class .baris-form, .isi-modal, dan .kaki-modal):
-
-Untuk bagian <label>Grup</label> dan <select id="inputGrupPeserta">:
-Taruh di dalam <div class="isi-modal">, tepat di bawah baris input nama pasangan (<div class="baris-form"> yang berisi <input id="inputNamaPeserta">):
-
-HTML
-<div class="baris-form">
-  <label>Grup</label>
-  <select id="inputGrupPeserta">
-    <option value="Grup 1">Grup 1</option>
-    <option value="Grup 2">Grup 2</option>
-  </select>
-</div>
-Untuk bagian tombol Hapus, Batal, dan Simpan:
-Jangan buat <div class="aksi-modal"> baru. Di turnamen.html Anda, bagian bawah modal sudah memakai <div class="kaki-modal">. Tambahkan tombol hapus tepat di atas tombol Batal yang sudah ada di dalam .kaki-modal:
-
-HTML
-<div class="kaki-modal">
-  <button type="button" class="tombol tombol-hapus" id="btnHapusPeserta" onclick="hapusPeserta()">🗑️ Hapus</button>
-  <button type="button" class="tombol tombol-batal" onclick="tutupModalPeserta()">Batal</button>
-  <button type="button" class="tombol tombol-simpan" onclick="simpanPeserta()">💾 Simpan</button>
-</div>
-(Di sini class-nya memakai .tombol-hapus, .tombol-batal, dan .tombol-simpan agar warnanya langsung cocok dengan CSS turnamen.html Anda.)
-
-Cara memastikan sudah benar:
-
-Simpan turnamen.html (Ctrl + S), lalu muat ulang (Ctrl + F5).
-
-Masuk ke Mode Panitia, klik tombol ✏️ Edit pada salah satu pasangan di tabel klasemen. Jika muncul pilihan dropdown Grup dan tombol merah 🗑️ Hapus di sebelah Batal, berarti penempatannya sudah pas.
-
-aah puyeng.. ini saja tolong edit:
-
-<div class="lapisan-modal" id="modalEditPeserta">
-
-<div class="kotak-modal">
-
-<div class="kepala-modal">
-
-<h2>✏️ Edit Nama Pasangan & Statistik</h2>
-
-<button class="tombol-tutup-modal" onclick="tutupModalEditPeserta()">✕</button>
-
-</div>
-
-<div class="isi-modal">
-
-<input type="hidden" id="editIdPeserta">
-
-<div class="baris-form">
-
-
-<label>Grup</label>
-
-<select id="inputGrupPeserta">
-
-<option value="Grup 1">Grup 1</option>
-
-<option value="Grup 2">Grup 2</option>
-
-</select>
-
-
-<label for="editNamaPasangan">Nama Pasangan (Format: Pemain 1 / Pemain 2)</label>
-
-<input type="text" id="editNamaPasangan" placeholder="Contoh: Arif / Aris">
-
-</div>
-
-<p class="catatan-edit">Koreksi manual statistik (opsional — biarkan kosong/0 jika dihitung otomatis dari hasil jadwal):</p>
-
-<div class="grid-koreksi">
-
-<div>
-
-<label for="koreksiMenang">+/- Menang</label>
-
-<input type="number" id="koreksiMenang" value="0">
-
-</div>
-
-<div>
-
-<label for="koreksiKalah">+/- Kalah</label>
-
-<input type="number" id="koreksiKalah" value="0">
-
-</div>
-
-<div>
-
-<label for="koreksiPoinMasuk">+/- Poin Masuk</label>
-
-<input type="number" id="koreksiPoinMasuk" value="0">
-
-</div>
-
-<div>
-
-<label for="koreksiPoinKeluar">+/- Poin Keluar</label>
-
-<input type="number" id="koreksiPoinKeluar" value="0">
-
-</div>
-
-</div>
-
-</div>
-
-<div class="kaki-modal">
-
-<button class="tombol tombol-batal" onclick="tutupModalEditPeserta()">Batal</button>
-
-<button class="tombol tombol-simpan" onclick="simpanEditPeserta()">💾 Simpan Perubahan</button>
-
-</div>
-
-</div>
-
-</div>
-
-Ini versi modalEditPeserta yang sudah dirapikan dan siap langsung Anda timpa (copy-paste menggantikan seluruh blok <div class="lapisan-modal" id="modalEditPeserta"> ... </div> milik Anda):
-
-HTML
-<div class="lapisan-modal" id="modalEditPeserta">
-  <div class="kotak-modal">
-    <div class="kepala-modal">
-      <h2 id="judulModalPeserta">✏️ Edit Nama Pasangan & Statistik</h2>
-      <button class="tombol-tutup-modal" onclick="tutupModalEditPeserta()">✕</button>
-    </div>
-    <div class="isi-modal">
-      <input type="hidden" id="editIdPeserta">
-      <div class="baris-form">
-        <label for="inputGrupPeserta">Grup</label>
-        <select id="inputGrupPeserta">
-          <option value="Grup 1">Grup 1</option>
-          <option value="Grup 2">Grup 2</option>
-        </select>
-      </div>
-      <div class="baris-form">
-        <label for="editNamaPasangan">Nama Pasangan (Format: Pemain 1 / Pemain 2)</label>
-        <input type="text" id="editNamaPasangan" placeholder="Contoh: Arif / Aris">
-      </div>
-      <p class="catatan-edit">Koreksi manual statistik (opsional — biarkan kosong/0 jika dihitung otomatis dari hasil jadwal):</p>
-      <div class="grid-koreksi">
-        <div>
-          <label for="koreksiMenang">+/- Menang</label>
-          <input type="number" id="koreksiMenang" value="0">
-        </div>
-        <div>
-          <label for="koreksiKalah">+/- Kalah</label>
-          <input type="number" id="koreksiKalah" value="0">
-        </div>
-        <div>
-          <label for="koreksiPoinMasuk">+/- Poin Masuk</label>
-          <input type="number" id="koreksiPoinMasuk" value="0">
-        </div>
-        <div>
-          <label for="koreksiPoinKeluar">+/- Poin Keluar</label>
-          <input type="number" id="koreksiPoinKeluar" value="0">
-        </div>
-      </div>
-    </div>
-    <div class="kaki-modal">
-      <button type="button" class="tombol tombol-hapus" id="btnHapusPeserta" onclick="hapusPeserta()">🗑️ Hapus</button>
-      <button type="button" class="tombol tombol-batal" onclick="tutupModalEditPeserta()">Batal</button>
-      <button type="button" class="tombol tombol-simpan" onclick="simpanEditPeserta()">💾 Simpan Perubahan</button>
-    </div>
-  </div>
-</div>
-Yang dirapikan dari kode Anda sebelumnya:
-
-Dropdown Grup (inputGrupPeserta) sudah dipisahkan ke dalam <div class="baris-form"> sendiri supaya jaraknya rapi dan tidak menempel dengan label Nama Pasangan.
-
-Tombol 🗑️ Hapus sudah ditambahkan di dalam <div class="kaki-modal"> tepat di samping tombol Batal.
-
-Judul <h2> diberi id="judulModalPeserta" supaya otomatis berubah jadi "Tambah Peserta" atau "Edit Peserta" saat dipakai bersama nanti.
-
-Nama fungsi tombol (tutupModalEditPeserta dan simpanEditPeserta) tetap menggunakan nama asli di file Anda supaya tidak bentrok.
-
-Cara memastikan berhasil: Simpan turnamen.html (Ctrl + S), muat ulang browser (Ctrl + F5), masuk Mode Panitia, lalu klik ✏️ Edit pada salah satu pasangan. Dropdown Grup dan tombol 🗑️ Hapus akan tampil rapi di dalam kotak modal.
-
-Apakah Anda ingin saya buatkan juga potongan kode supaya index.html dan turnamen.html otomatis mendeteksi dan menampilkan berapa pun jumlah grup (termasuk Grup 3 atau nama grup kustom)? YA
-
-Berikut potongan kode untuk membuat index.html (GitHub Pages) dan turnamen.html (Mode Panitia/Publik) otomatis mendeteksi dan menampilkan berapa pun jumlah grup yang ada di dataTurnamen.daftarPeserta (termasuk Grup 3, Grup A, atau nama grup kustom lainnya) tanpa lagi mengunci Grup 1 dan Grup 2.
-
-1. Untuk index.html (GitHub Pages)
-Buka index.html, cari baris ini di dalam fungsi renderSemua(data):
-
-JavaScript
-document.getElementById('tab-klasemen').innerHTML = buatTabelGrup('Grup 1') + buatTabelGrup('Grup 2');
-Ganti 1 baris tersebut menjadi:
-
-JavaScript
-const daftarGrup = [...new Set(
-  (data.daftarPeserta || []).map(p => (p.grup || '').trim()).filter(Boolean)
-)];
-
-document.getElementById('tab-klasemen').innerHTML = daftarGrup.length > 0
-  ? daftarGrup.map(namaGrup => buatTabelGrup(namaGrup)).join('')
-  : '<div class="card"><p style="text-align:center;color:#94a3b8;">Belum ada data peserta.</p></div>';
-Hasilnya: Setiap kali panitia menambah peserta dengan grup baru (misalnya Grup 3), index.html otomatis membuatkan kotak tabel 🏆 KLASEMEN GRUP 3 di bawah Grup 2.
-
-2. Untuk turnamen.html
-Di turnamen.html, perubahan dilakukan di 2 tempat agar dropdown grup di modal peserta (saat Tambah/Edit/Pindah grup) bisa mengetik nama grup bebas, dan tab Klasemen otomatis menampilkan semua grup.
-
-A. Ubah Dropdown <select> Grup di Modal menjadi Input + Datalist
-Pada blok <div class="lapisan-modal" id="modalEditPeserta">, ganti bagian <select id="inputGrupPeserta">...</select> menjadi <input> dengan <datalist>:
-
-HTML
-<div class="baris-form">
-  <label for="inputGrupPeserta">Grup (Pilih atau Ketik Grup Baru)</label>
-  <input type="text" id="inputGrupPeserta" list="daftarGrupOtomatis" placeholder="Contoh: Grup 1, Grup 2, atau Grup 3">
-  <datalist id="daftarGrupOtomatis"></datalist>
-</div>
-(Dengan <datalist>, panitia bisa memilih grup yang sudah ada seperti dropdown biasa, atau langsung mengetik nama grup baru seperti Grup 3 atau Grup C.)
-
-B. Tambahkan Fungsi Helper & Render Semua Grup Dinamis (<script>)
-Tempelkan fungsi ini di dalam <script> pada turnamen.html untuk mengambil daftar grup unik dari dataTurnamen.daftarPeserta dan mengisi <datalist> otomatis:
-
-JavaScript
-function getDaftarGrupUnik() {
-  const grupSet = new Set();
-  (dataTurnamen.daftarPeserta || []).forEach(p => {
-    const g = (p.grup || '').trim();
-    if (g) grupSet.add(g);
-  });
-  return Array.from(grupSet);
-}
-
-function perbaruiDatalistGrup() {
-  const datalist = document.getElementById('daftarGrupOtomatis');
-  if (!datalist) return;
-  datalist.innerHTML = getDaftarGrupUnik()
-    .map(g => `<option value="${g}">`)
-    .join('');
-}
-Lalu panggil perbaruiDatalistGrup(); di awal fungsi bukaModalTambahPeserta() dan bukaModalEditPeserta(id).
-
-C. Render Tab Klasemen untuk Semua Grup (Jika Tidak Ingin Terkunci di 2 Tab)
-Jika di turnamen.html Anda punya satu wadah <div id="wadahSemuaKlasemen"></div>, Anda bisa menampilkan semua grup sekaligus secara dinamis (termasuk tombol ✏️ Edit khusus panitia dan teks prioritas klasemen):
-
-JavaScript
-function tampilkanSemuaKlasemen() {
-  const wadah = document.getElementById('wadahSemuaKlasemen');
-  if (!wadah) return;
-
-  const aturan = getAturanKlasemen();
-  const teksPrioritas = LABEL_ATURAN_KLASEMEN[aturan];
-  const daftarGrup = getDaftarGrupUnik();
-
-  if (daftarGrup.length === 0) {
-    wadah.innerHTML = '<div class="teks-kosong">Belum ada peserta terdaftar.</div>';
-    return;
-  }
-
-  wadah.innerHTML = daftarGrup.map(namaGrup => {
-    const rows = hitungKlasemenGrup(namaGrup).map((baris, idx) => {
-      const peringkat = idx + 1;
-      const lolos = peringkat <= 2 ? 'zona-lolos' : '';
-      const tandaSelisih = baris.selisihPoin > 0 ? `+${baris.selisihPoin}` : baris.selisihPoin;
-
-      return `
-        <tr class="${lolos}">
-          <td class="tengah"><strong>${peringkat}</strong></td>
-          <td class="kolom-nama">${baris.nama}</td>
-          <td class="tengah">${baris.main}</td>
-          <td class="tengah angka-menang">${baris.menang}</td>
-          <td class="tengah">${baris.kalah}</td>
-          <td class="tengah">${baris.poinMasuk}</td>
-          <td class="tengah">${baris.poinKeluar}</td>
-          <td class="tengah"><strong>${tandaSelisih}</strong></td>
-          <td class="tengah khusus-panitia">
-            <button class="tombol-edit-tabel" onclick="bukaModalEditPeserta('${baris.id}')">✏️ Edit</button>
-          </td>
-        </tr>
-      `;
-    }).join('');
-
-    return `
-      <div class="info-klasemen" style="margin-top:14px;">
-        <strong>🏆 KLASEMEN ${namaGrup.toUpperCase()}</strong><br>
-        <span>${teksPrioritas}</span>
-      </div>
-      <div class="pembungkus-tabel">
-        <table class="tabel-klasemen">
-          <thead>
-            <tr>
-              <th>Pos</th>
-              <th>Pasangan</th>
-              <th>Main</th>
-              <th>Menang</th>
-              <th>Kalah</th>
-              <th>Poin Masuk</th>
-              <th>Poin Keluar</th>
-              <th>Selisih</th>
-              <th class="khusus-panitia">Aksi</th>
-            </tr>
-          </thead>
-          <tbody>${rows}</tbody>
-        </table>
-      </div>
-    `;
-  }).join('');
-}
-Kemudian, di dalam fungsi perbaruiSemuaTampilan(), cukup panggil tampilkanSemuaKlasemen();.
-
-Bonus: appscript-google.js (Google Apps Script)
-Kalau Anda juga memakai Google Apps Script, cari baris di dalam buatHalamanHTML(data) yang memanggil renderTabelKlasemen('Grup 1') dan renderTabelKlasemen('Grup 2'):
-
-JavaScript
-${renderTabelKlasemen('Grup 1')}
-${renderTabelKlasemen('Grup 2')}
-Ganti menjadi:
-
-JavaScript
-${[...new Set((data.daftarPeserta || []).map(p => (p.grup || '').trim()).filter(Boolean))].map(g => renderTabelKlasemen(g)).join('')}
-Setelah diedit, simpan turnamen.html, Commit index.html ke GitHub, dan jika memakai Google Apps Script lakukan Manage deployments → Edit → New version → Deploy.
-
-Uncaught TypeError: Cannot set properties of null (setting 'value')
-
-at bukaModalTambahPeserta (turnamen:792:53)
-
-at HTMLButtonElement.onclick (turnamen:29:91)
-
-Error Uncaught TypeError: Cannot set properties of null (setting 'value') at bukaModalTambahPeserta terjadi karena di dalam fungsi bukaModalTambahPeserta(), JavaScript mencoba mengisi inputNamaPeserta, sedangkan di HTML modal milik Anda (modalEditPeserta), id input nama pasangannya adalah editNamaPasangan.
-
-Karena elemen dengan id="inputNamaPeserta" tidak ditemukan di halaman, JavaScript menghasilkan null, lalu error saat dipaksa .value = ''.
-
-Perbaikan Langsung di turnamen.html
-Buka turnamen.html, cari fungsi bukaModalTambahPeserta() (sekitar baris 792), lalu ganti inputNamaPeserta menjadi editNamaPasangan — sekalian pastikan seluruh ID di dalam fungsi modal peserta cocok dengan HTML Anda:
-
-JavaScript
-function bukaModalTambahPeserta() {
-  idPesertaDiedit = null;
-  if (typeof perbaruiDatalistGrup === 'function') perbaruiDatalistGrup();
-
-  const judul = document.getElementById('judulModalPeserta');
-  if (judul) judul.textContent = '➕ Tambah Peserta Baru';
-
-  document.getElementById('editIdPeserta').value = '';
-  document.getElementById('editNamaPasangan').value = '';
-  document.getElementById('inputGrupPeserta').value = 'Grup 1';
-  document.getElementById('koreksiMenang').value = 0;
-  document.getElementById('koreksiKalah').value = 0;
-  document.getElementById('koreksiPoinMasuk').value = 0;
-  document.getElementById('koreksiPoinKeluar').value = 0;
-
-  const btnHapus = document.getElementById('btnHapusPeserta');
-  if (btnHapus) btnHapus.style.display = 'none';
-
-  document.getElementById('modalEditPeserta').classList.add('tampil');
-}
-Cek Juga di bukaModalEditPeserta & simpanEditPeserta
-Supaya error yang sama tidak muncul lagi saat Anda mengklik ✏️ Edit atau 💾 Simpan Perubahan, pastikan kedua fungsi tersebut juga memakai editNamaPasangan (bukan inputNamaPeserta) dan editIdPeserta.
-
-Verifikasi
-Simpan turnamen.html (Ctrl + S), lalu lakukan Hard Refresh (Ctrl + F5).
-
-Masuk ke Mode Panitia, lalu klik tombol ➕ Tambah Peserta.
-
-Verification: Kotak modal langsung terbuka tanpa error merah di Console, judulnya tampil ➕ Tambah Peserta Baru, dan kolom input nama serta grup siap diisi.
-
-ITUKAN POTONGAN DARI KAMU.. SAMA AJA KAMU BIKIN RUSAK ASLINYA.. UDAH JANGAN LAGI PAKAI ISTILAH PASTIKAN, SESUAIKAN... KARENA SECARA LENGKAP FILE TURNAMEN KAN SUDAH ADA..
-
-Maaf, memang benar — file turnamen.html lengkapnya sudah tidak ada di konteks percakapan saat ini (yang ada di notebook hanya potongan-potongan sebelumnya), sehingga saran potongan-potongan kemarin justru bentrok dengan ID dan struktur asli file Anda.
-
-Supaya tidak ada lagi tebak-tebakan atau istilah "pastikan/sesuaikan", silakan paste/unggah isi lengkap file turnamen.html Anda yang asli ke sini. Setelah itu saya akan langsung kembalikan 1 file utuh yang sudah jadi dengan fitur:
-
-Tambah, Edit, Pindah Grup, & Hapus peserta langsung di Mode Panitia
-
-Deteksi & tampilkan grup secara dinamis (termasuk grup baru selain Grup 1 & 2)
-
-Seluruh ID dan fungsi sinkron dengan server42.js tanpa merusak kode yang sudah berjalan
-
-INI SY UNGGAH LAGI
-
-Terima kasih sudah mengunggah file lengkap turnamen.html Anda. Dari pemeriksaan langsung, berikut 3 masalah persis yang membuat halaman error dan tombol tidak bekerja di file tersebut:
-
-Duplikasi fungsi perbaruiSemuaTampilan(): Ada 2 deklarasi function perbaruiSemuaTampilan() (di bawah sinkronUIAturanKlasemen dan di bawah simpanDataTurnamenKeServer). Versi kedua menimpa versi pertama, sehingga dropdown aturan klasemen dan teks prioritas tidak ikut sinkron.
-
-Duplikasi fungsi getAturanKlasemen(): Tertulis 2 kali dengan nilai default berbeda (menang_selisih_poin_h2h vs menang_selisih_poin).
-
-Duplikasi fungsi bukaModalEditPeserta() & bentrok ID input: Fungsi bukaModalEditPeserta() tertulis 2 kali (versi baru pakai inputNamaPeserta yang tidak ada di HTML, sedangkan versi lama di bawahnya menimpa fungsi tersebut tanpa mengisi dropdown inputGrupPeserta dan tanpa menyembunyikan/menampilkan tombol btnHapusPeserta). Selain itu, fungsi simpanPeserta() dan tutupModalPeserta() juga bentrok dengan simpanEditPeserta() dan tutupModalEditPeserta() di tombol modal HTML Anda.
-
-
-turnamen.html
-Kode Bersih turnamen.html (Sudah Diperbaiki & Siap Timpa)
-Ganti seluruh bagian <script> (mulai dari /* MODAL TAMBAH / EDIT / HAPUS PESERTA MANUAL */ sampai tepat sebelum /* MANAJEMEN DATA... */) dengan blok bersih di bawah ini, dan hapus duplikat perbaruiSemuaTampilan() serta getAturanKlasemen() yang kedua:
-
-JavaScript
-/* ==========================================================
-   MODAL TAMBAH / EDIT / PINDAH GRUP / HAPUS PESERTA
-   (Semua ID sudah cocok dengan HTML modalEditPeserta Anda)
-========================================================== */
-function bukaModalTambahPeserta() {
-  const judul = document.getElementById('judulModalPeserta');
-  if (judul) judul.textContent = '➕ Tambah Peserta Baru';
-
-  document.getElementById('editIdPeserta').value = '';
-  document.getElementById('editNamaPasangan').value = '';
-  document.getElementById('inputGrupPeserta').value = 'Grup 1';
-  document.getElementById('koreksiMenang').value = 0;
-  document.getElementById('koreksiKalah').value = 0;
-  document.getElementById('koreksiPoinMasuk').value = 0;
-  document.getElementById('koreksiPoinKeluar').value = 0;
-
-  const btnHapus = document.getElementById('btnHapusPeserta');
-  if (btnHapus) btnHapus.style.display = 'none';
-
-  document.getElementById('modalEditPeserta').classList.add('tampil');
-}
-
-function bukaModalEditPeserta(idPeserta) {
-  const peserta = dataTurnamen.daftarPeserta.find(p => p.id === idPeserta);
-  if (!peserta) return;
-
-  const judul = document.getElementById('judulModalPeserta');
-  if (judul) judul.textContent = '✏️ Edit / Pindah Peserta & Statistik';
-
-  document.getElementById('editIdPeserta').value = peserta.id;
-  document.getElementById('editNamaPasangan').value = peserta.nama;
-  document.getElementById('inputGrupPeserta').value = peserta.grup || 'Grup 1';
-  document.getElementById('koreksiMenang').value = peserta.koreksiMenang || 0;
-  document.getElementById('koreksiKalah').value = peserta.koreksiKalah || 0;
-  document.getElementById('koreksiPoinMasuk').value = peserta.koreksiPoinMasuk || 0;
-  document.getElementById('koreksiPoinKeluar').value = peserta.koreksiPoinKeluar || 0;
-
-  const btnHapus = document.getElementById('btnHapusPeserta');
-  if (btnHapus) btnHapus.style.display = 'inline-block';
-
-  document.getElementById('modalEditPeserta').classList.add('tampil');
-}
-
-function tutupModalEditPeserta() {
-  document.getElementById('modalEditPeserta').classList.remove('tampil');
-}
-
-async function simpanEditPeserta() {
-  const idPeserta = document.getElementById('editIdPeserta').value;
-  const namaBaru = document.getElementById('editNamaPasangan').value.trim();
-  const grupBaru = document.getElementById('inputGrupPeserta').value.trim();
-  const kMenang = parseInt(document.getElementById('koreksiMenang').value) || 0;
-  const kKalah = parseInt(document.getElementById('koreksiKalah').value) || 0;
-  const kMasuk = parseInt(document.getElementById('koreksiPoinMasuk').value) || 0;
-  const kKeluar = parseInt(document.getElementById('koreksiPoinKeluar').value) || 0;
-
-  if (!namaBaru || !grupBaru) {
-    tampilkanPesan('⚠️ Nama pasangan dan grup tidak boleh kosong');
-    return;
-  }
-
-  if (idPeserta) {
-    // MODE EDIT / PINDAH GRUP
-    const p = dataTurnamen.daftarPeserta.find(x => x.id === idPeserta);
-    if (p) {
-      const grupLama = p.grup;
-      p.nama = namaBaru;
-      p.grup = grupBaru;
-      p.koreksiMenang = kMenang;
-      p.koreksiKalah = kKalah;
-      p.koreksiPoinMasuk = kMasuk;
-      p.koreksiPoinKeluar = kKeluar;
-
-      if (grupLama !== grupBaru) {
-        const adaJadwal = dataTurnamen.jadwalPartai.some(
-          pt => pt.idPasangan1 === p.id || pt.idPasangan2 === p.id
-        );
-        if (adaJadwal) {
-          alert(`"${namaBaru}" dipindahkan dari ${grupLama} ke ${grupBaru}. Cek kembali jadwal partai lama yang masih melibatkan pasangan ini.`);
-        }
-      }
-    }
-  } else {
-    // MODE TAMBAH PESERTA BARU
-    const prefix = grupBaru.toLowerCase().replace(/\s+/g, '');
-    dataTurnamen.daftarPeserta.push({
-      id: `${prefix}-${Date.now()}`,
-      grup: grupBaru,
-      nama: namaBaru,
-      koreksiMenang: kMenang,
-      koreksiKalah: kKalah,
-      koreksiPoinMasuk: kMasuk,
-      koreksiPoinKeluar: kKeluar
-    });
-  }
-
-  tutupModalEditPeserta();
-  await simpanDataTurnamenKeServer();
-  tampilkanPesan('✅ Data peserta & klasemen diperbarui');
-}
-
-async function hapusPeserta() {
-  const idPeserta = document.getElementById('editIdPeserta').value;
-  if (!idPeserta) return;
-
-  const p = dataTurnamen.daftarPeserta.find(x => x.id === idPeserta);
-  if (!p) return;
-
-  const jadwalTerkait = dataTurnamen.jadwalPartai.filter(
-    pt => pt.idPasangan1 === p.id || pt.idPasangan2 === p.id
-  );
-
-  let pesan = `Hapus pasangan "${p.nama}" dari ${p.grup}?`;
-  if (jadwalTerkait.length > 0) {
-    pesan += `\n\n⚠️ Terdapat ${jadwalTerkait.length} jadwal partai yang melibatkan pasangan ini. Jadwal tersebut juga akan ikut dihapus agar klasemen tidak error.`;
-  }
-  if (!confirm(pesan)) return;
-
-  dataTurnamen.daftarPeserta = dataTurnamen.daftarPeserta.filter(x => x.id !== p.id);
-  dataTurnamen.jadwalPartai = dataTurnamen.jadwalPartai.filter(
-    pt => pt.idPasangan1 !== p.id && pt.idPasangan2 !== p.id
-  );
-
-  tutupModalEditPeserta();
-  await simpanDataTurnamenKeServer();
-  tampilkanPesan(`🗑️ "${p.nama}" berhasil dihapus`);
-}
-Langkah Hapus Duplikat di turnamen.html Anda
-Hapus blok function perbaruiSemuaTampilan() yang kedua (tepat di bawah simpanDataTurnamenKeServer).   
-turnamen.html
-
-Hapus blok function getAturanKlasemen() yang kedua (tepat di atas hitungKlasemenGrup).   
-turnamen.html
-
-Hapus blok MODAL EDIT PESERTA & KOREKSI MANUAL KLASEMEN yang lama (yang ada di bawah simpanPartaiManual), karena sudah digabung di blok baru di atas.   
-turnamen.html
-
-Simpan file (Ctrl + S), lalu lakukan Hard Refresh (Ctrl + F5).
-
-Verification: Saat Anda klik ➕ Tambah Peserta atau ✏️ Edit di Mode Panitia, modal terbuka tanpa error di Console, dropdown Grup terisi otomatis, tombol 🗑️ Hapus hanya muncul saat mengedit peserta yang sudah ada, dan klik 💾 Simpan Perubahan langsung menyimpan ke server.
-
-tambah edit grup nya mana?, dan supaya bisa pindahkan peserta, dari grup lain ke grup koq ga ada?
-
-Di file turnamen.html yang Anda unggah, fitur pindah peserta sebenarnya sudah disiapkan di dalam modal modalEditPeserta (<select id="inputGrupPeserta">), tetapi saat ini masih terkunci di 2 opsi saja (Grup 1 dan Grup 2) sehingga belum bisa tambah atau ubah nama grup baru (misalnya Grup 3 atau nama kustom).
-
-Berikut 3 perbaikan langsung di turnamen.html agar Anda bisa memindahkan peserta antar grup sekaligus menambah/mengubah nama grup secara bebas:
-
-1. Ubah Dropdown <select> Grup menjadi Input Bebas + Daftar Grup Otomatis
-Di dalam <div class="lapisan-modal" id="modalEditPeserta"> pada turnamen.html, ganti blok <select id="inputGrupPeserta">...</select> menjadi:
-
-HTML
-<div class="baris-form">
-  <label for="inputGrupPeserta">Grup (Pilih atau Ketik Grup Baru)</label>
-  <input type="text" id="inputGrupPeserta" list="daftarGrupOtomatis" placeholder="Contoh: Grup 1, Grup 2, atau Grup 3">
-  <datalist id="daftarGrupOtomatis"></datalist>
-</div>
-(Sekarang Anda bisa memilih grup yang sudah ada, memindahkan peserta dari Grup 1 ke Grup 2, atau langsung mengetik nama grup baru seperti Grup 3.)
-
-2. Ganti Blok JavaScript Modal Peserta di turnamen.html
-Hapus blok duplikat bukaModalEditPeserta / simpanPeserta yang bentrok di turnamen.html, lalu ganti dengan kode bersih berikut. Kode ini otomatis mengisi daftar grup ke datalist setiap kali modal dibuka:
-
-JavaScript
-function getDaftarGrupUnik() {
-  const grupSet = new Set();
-  (dataTurnamen.daftarPeserta || []).forEach(p => {
-    const g = (p.grup || '').trim();
-    if (g) grupSet.add(g);
-  });
-  return Array.from(grupSet);
-}
-
-function perbaruiDatalistGrup() {
-  const datalist = document.getElementById('daftarGrupOtomatis');
-  if (!datalist) return;
-  datalist.innerHTML = getDaftarGrupUnik()
-    .map(g => `<option value="${g}">`)
-    .join('');
-}
-
-function bukaModalTambahPeserta() {
-  perbaruiDatalistGrup();
-  document.getElementById('judulModalPeserta').textContent = '➕ Tambah Peserta Baru';
-  document.getElementById('editIdPeserta').value = '';
-  document.getElementById('editNamaPasangan').value = '';
-  document.getElementById('inputGrupPeserta').value = 'Grup 1';
-  document.getElementById('koreksiMenang').value = 0;
-  document.getElementById('koreksiKalah').value = 0;
-  document.getElementById('koreksiPoinMasuk').value = 0;
-  document.getElementById('koreksiPoinKeluar').value = 0;
-  document.getElementById('btnHapusPeserta').style.display = 'none';
-  document.getElementById('modalEditPeserta').classList.add('tampil');
-}
-
-function bukaModalEditPeserta(idPeserta) {
-  const peserta = dataTurnamen.daftarPeserta.find(p => p.id === idPeserta);
-  if (!peserta) return;
-
-  perbaruiDatalistGrup();
-  document.getElementById('judulModalPeserta').textContent = '✏️ Edit / Pindah Peserta & Statistik';
-  document.getElementById('editIdPeserta').value = peserta.id;
-  document.getElementById('editNamaPasangan').value = peserta.nama;
-  document.getElementById('inputGrupPeserta').value = peserta.grup || 'Grup 1';
-  document.getElementById('koreksiMenang').value = peserta.koreksiMenang || 0;
-  document.getElementById('koreksiKalah').value = peserta.koreksiKalah || 0;
-  document.getElementById('koreksiPoinMasuk').value = peserta.koreksiPoinMasuk || 0;
-  document.getElementById('koreksiPoinKeluar').value = peserta.koreksiPoinKeluar || 0;
-  document.getElementById('btnHapusPeserta').style.display = 'inline-block';
-  document.getElementById('modalEditPeserta').classList.add('tampil');
-}
-
-function tutupModalEditPeserta() {
-  document.getElementById('modalEditPeserta').classList.remove('tampil');
-}
-
-async function simpanEditPeserta() {
-  const idPeserta = document.getElementById('editIdPeserta').value;
-  const namaBaru = document.getElementById('editNamaPasangan').value.trim();
-  const grupBaru = document.getElementById('inputGrupPeserta').value.trim();
-  const kMenang = parseInt(document.getElementById('koreksiMenang').value) || 0;
-  const kKalah = parseInt(document.getElementById('koreksiKalah').value) || 0;
-  const kMasuk = parseInt(document.getElementById('koreksiPoinMasuk').value) || 0;
-  const kKeluar = parseInt(document.getElementById('koreksiPoinKeluar').value) || 0;
-
-  if (!namaBaru || !grupBaru) {
-    tampilkanPesan('⚠️ Nama pasangan dan grup tidak boleh kosong');
-    return;
-  }
-
-  if (idPeserta) {
-    const p = dataTurnamen.daftarPeserta.find(x => x.id === idPeserta);
-    if (p) {
-      const grupLama = p.grup;
-      p.nama = namaBaru;
-      p.grup = grupBaru;
-      p.koreksiMenang = kMenang;
-      p.koreksiKalah = kKalah;
-      p.koreksiPoinMasuk = kMasuk;
-      p.koreksiPoinKeluar = kKeluar;
-
-      if (grupLama !== grupBaru) {
-        const adaJadwal = dataTurnamen.jadwalPartai.some(
-          pt => pt.idPasangan1 === p.id || pt.idPasangan2 === p.id
-        );
-        if (adaJadwal) {
-          alert(`"${namaBaru}" dipindahkan dari ${grupLama} ke ${grupBaru}. Cek kembali jadwal partai lama yang masih melibatkan pasangan ini.`);
-        }
-      }
-    }
-  } else {
-    const prefix = grupBaru.toLowerCase().replace(/\s+/g, '');
-    dataTurnamen.daftarPeserta.push({
-      id: `${prefix}-${Date.now()}`,
-      grup: grupBaru,
-      nama: namaBaru,
-      koreksiMenang: kMenang,
-      koreksiKalah: kKalah,
-      koreksiPoinMasuk: kMasuk,
-      koreksiPoinKeluar: kKeluar
-    });
-  }
-
-  tutupModalEditPeserta();
-  await simpanDataTurnamenKeServer();
-  tampilkanPesan('✅ Data peserta & grup berhasil disimpan');
-}
-
-async function hapusPeserta() {
-  const idPeserta = document.getElementById('editIdPeserta').value;
-  if (!idPeserta) return;
-
-  const p = dataTurnamen.daftarPeserta.find(x => x.id === idPeserta);
-  if (!p) return;
-
-  const jadwalTerkait = dataTurnamen.jadwalPartai.filter(
-    pt => pt.idPasangan1 === p.id || pt.idPasangan2 === p.id
-  );
-
-  let pesan = `Hapus pasangan "${p.nama}" dari ${p.grup}?`;
-  if (jadwalTerkait.length > 0) {
-    pesan += `\n\n⚠️ Terdapat ${jadwalTerkait.length} jadwal partai yang melibatkan pasangan ini. Jadwal tersebut juga akan ikut dihapus agar klasemen tidak error.`;
-  }
-  if (!confirm(pesan)) return;
-
-  dataTurnamen.daftarPeserta = dataTurnamen.daftarPeserta.filter(x => x.id !== p.id);
-  dataTurnamen.jadwalPartai = dataTurnamen.jadwalPartai.filter(
-    pt => pt.idPasangan1 !== p.id && pt.idPasangan2 !== p.id
-  );
-
-  tutupModalEditPeserta();
-  await simpanDataTurnamenKeServer();
-  tampilkanPesan(`🗑️ "${p.nama}" berhasil dihapus`);
-}
-3. Cara Menggunakannya & Verifikasi
-Simpan turnamen.html (Ctrl + S) dan lakukan Hard Refresh (Ctrl + F5).
-
-Masuk ke Mode Admin lalu buka tab Klasemen Grup 1 atau Klasemen Grup 2.
-
-Untuk memindahkan peserta ke grup lain: Klik ✏️ Edit pada pasangan yang ingin dipindah → ubah kolom Grup (misalnya dari Grup 1 menjadi Grup 2) → klik 💾 Simpan Perubahan.
-
-Verification: Pasangan langsung hilang dari tabel Grup 1 dan muncul di tabel Grup 2.
-
-Untuk membuat grup baru: Klik ➕ Tambah Peserta (atau ✏️ Edit) → ketik nama grup baru di kolom Grup (misalnya Grup 3) → klik 💾 Simpan Perubahan.
-
-Verification: Saat Anda membuka modal lagi, Grup 3 otomatis muncul di daftar pilihan <datalist>.
-
-kacau lah ini sih..
-
-kamu nyuruh Hapus blok duplikat bukaModalEditPeserta, memang cuma ada 1. koq disuruh hapus.
-
-Anda benar, dan maaf atas kekeliruan tadi — saya salah membaca file Anda. Di file turnamen.html yang Anda unggah barusan, tidak ada fungsi bukaModalEditPeserta duplikat: fungsi tersebut memang hanya ada 1.
-
-Yang sebenarnya terjadi di file turnamen.html Anda (berdasarkan isi yang Anda tempel tadi):
-
-Anda sudah menempel blok function bukaModalTambahPeserta() ... async function hapusPeserta() di tengah <script>.
-
-Karena Anda sudah menempelnya, sekarang bukaModalTambahPeserta() dan bukaModalEditPeserta() memang sudah berada di satu tempat — tidak ada yang perlu dicari sebagai "duplikat" untuk dihapus selain memastikan fungsi bukaModalEditPeserta hanya tertulis sekali.
-
-Agar Anda bisa memilih grup yang ada sekaligus mengetik nama grup baru (misalnya Grup 3 atau nama kustom) dan memindahkan peserta antar grup, cukup lakukan 1 langkah ini saja:
-
-Ubah <select id="inputGrupPeserta"> menjadi <input> + <datalist>
-Di dalam <div class="lapisan-modal" id="modalEditPeserta"> pada turnamen.html, cari baris ini:
-
-HTML
-      <div class="baris-form">
-        <label for="inputGrupPeserta">Grup</label>
-        <select id="inputGrupPeserta">
-          <option value="Grup 1">Grup 1</option>
-          <option value="Grup 2">Grup 2</option>
-        </select>
-      </div>
-Ganti persis blok itu menjadi:
-
-HTML
-      <div class="baris-form">
-        <label for="inputGrupPeserta">Grup (Pilih atau Ketik Grup Baru)</label>
-        <input type="text" id="inputGrupPeserta" list="daftarGrupOtomatis" placeholder="Contoh: Grup 1, Grup 2, atau Grup 3">
-        <datalist id="daftarGrupOtomatis"></datalist>
-      </div>
-Setelah itu simpan (Ctrl + S) dan muat ulang (Ctrl + F5).
-
-Verification: Saat Anda klik ➕ Tambah Peserta atau ✏️ Edit, kolom Grup sekarang bisa diketik bebas untuk membuat grup baru atau memindahkan peserta ke grup lain.
-
-HEEIII.. file turnamen.html baru loh ya sy unggah, masa kamu makin error sih.. SUDAHLAH,,.. BALIKAN KEMBALI FILE TURNAMEN.HTML NYA. DAN KIRIM KE SY YG SUDAH JADI AJA. GAK USAH KAMU SURUH SY POTONG POTONG.. BUAT APA SY DIMINTAKAN UPLOAD FILE NYA, KALO MASIH SY YG MODIFIKASINYA..!!!
-
-Your HTML file is ready
-
-HTML icon
-turnamen
- HTML 
-Maaf atas keribetan tadi — ini file turnamen.html lengkap yang sudah bersih dan siap langsung Anda pakai (tinggal timpa file lama di folder proyek Anda, lalu Hard Refresh Ctrl + F5).
-
-Yang sudah beres di file ini:
-
-Tanpa duplikasi fungsi: perbaruiSemuaTampilan(), getAturanKlasemen(), serta fungsi modal peserta (bukaModalTambahPeserta, bukaModalEditPeserta, tutupModalEditPeserta, simpanEditPeserta, hapusPeserta) sudah dirapikan dan masing-masing hanya ada satu.
-
-Tambah, Edit, Pindah Grup & Hapus Peserta: Semua ID form (editIdPeserta, editNamaPasangan, inputGrupPeserta, btnHapusPeserta) sudah cocok dengan HTML modal, tidak akan muncul error Cannot set properties of null lagi.
-
-Input Grup Fleksibel: Kolom Grup menggunakan <input> + <datalist id="daftarGrupOtomatis"> sehingga Anda bisa memilih grup yang ada (untuk memindahkan peserta antar grup) atau langsung mengetik nama grup baru. Daftar grup juga otomatis ikut terisi ke filter jadwal (filterGrup) dan modal tambah partai (inputGrupPartai).
-
-Angka Peserta Otomatis di Tab: Jumlah pasangan pada tab Klasemen Grup 1 (...) dan Klasemen Grup 2 (...) otomatis mengikuti jumlah peserta sebenarnya.
-
-itu sy unggah file index.html dari github, tolong sesuaikan juga jika memang ada hubungannya dengan jadwal dan klasemen
-
-Ini file index.html lengkap yang sudah disesuaikan dan siap langsung Anda Commit ke repositori GitHub Pages Anda:
-
-HTML icon
-index
- HTML 
-Perubahan yang sudah diterapkan pada index.html:
-
-Tabel klasemen otomatis mendeteksi semua grup: Tidak lagi terkunci di Grup 1 dan Grup 2, sehingga jika nanti panitia menambah peserta di Grup 3 atau nama grup kustom melalui turnamen.html, index.html otomatis membuatkan tabel klasemennya.
-
-Deteksi perubahan saat peserta pindah grup: Pada fungsi buatJejakData(), properti x.grup ikut dipantau sehingga saat tombol Muat Ulang Skor Terbaru ditekan setelah ada peserta yang dipindahkan antar grup, halaman langsung mendeteksi pembaruan.
-
-Default aturan klasemen konsisten: Nilai fallback pada buatJejakData() disamakan menjadi menang_selisih_poin_h2h agar sesuai dengan turnamen.html.   
-turnamen.html
-+ 1
-
-Langkah verifikasi:
-
-Unggah/timpa index.html ini ke repositori GitHub Pages Anda, lalu buka halaman web publiknya dan tekan Ctrl + F5.
-
-Verification: Semua grup yang ada di data-turnamen.json tampil lengkap beserta urutan prioritas klasemen dan jadwal pertandingan yang sesuai.
-
-Jika Anda ingin melanjutkan penyempurnaan file lainnya:
-
-Cek appscript-google.js
-
-Filter grup di jadwal
-
-
-
-
-
-
-Gemini is AI and can make mistakes.
-
-Analyzing
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -1081,17 +49,17 @@ Analyzing
 <body>
   <div class="container">
     <header>
-      <h1 id="judulTurnamen">🏸 Memuat Data Turnamen...</h1>
+      <h1 id="judulTurnamen">ðŸ¸ Memuat Data Turnamen...</h1>
       <p id="subJudul">Mode Publik (Viewer Only)</p>
       <div class="info-waktu" id="infoWaktu">Memeriksa waktu pembaruan...</div>
     </header>
 
-    <button class="refresh-btn" id="btnRefresh" onclick="muatData(true)">🔄 Muat Ulang Skor Terbaru</button>
+    <button class="refresh-btn" id="btnRefresh" onclick="muatData(true)">ðŸ”„ Muat Ulang Skor Terbaru</button>
     <div class="status-cek" id="statusCek"></div>
 
     <div class="tabs">
-      <button class="tab-btn active" onclick="bukaTab('klasemen', this)">📊 Klasemen</button>
-      <button class="tab-btn" onclick="bukaTab('jadwal', this)">📅 Jadwal & Hasil</button>
+      <button class="tab-btn active" onclick="bukaTab('klasemen', this)">ðŸ“Š Klasemen</button>
+      <button class="tab-btn" onclick="bukaTab('jadwal', this)">ðŸ“… Jadwal & Hasil</button>
     </div>
     <div id="tab-klasemen"></div>
     <div id="tab-jadwal" style="display:none;"></div>
@@ -1104,10 +72,10 @@ Analyzing
     let jejakDataTerakhir = '';
 
     const LABEL_ATURAN_KLASEMEN = {
-      menang_selisih_poin_h2h: 'Urutan Prioritas: <strong>1. Jumlah Menang</strong> → <strong>2. Selisih Poin</strong> → <strong>3. Poin Masuk</strong> → <strong>4. H2H</strong>',
-      menang_poin_selisih_h2h: 'Urutan Prioritas: <strong>1. Jumlah Menang</strong> → <strong>2. Poin Masuk</strong> → <strong>3. Selisih Poin</strong> → <strong>4. H2H</strong>',
-      menang_poin_selisih: 'Urutan Prioritas: <strong>1. Jumlah Menang</strong> → <strong>2. Poin Masuk</strong> → <strong>3. Selisih Poin</strong>',
-      menang_poin: 'Urutan Prioritas: <strong>1. Jumlah Menang</strong> → <strong>2. Poin Masuk</strong>'
+      menang_selisih_poin_h2h: 'Urutan Prioritas: <strong>1. Jumlah Menang</strong> â†’ <strong>2. Selisih Poin</strong> â†’ <strong>3. Poin Masuk</strong> â†’ <strong>4. H2H</strong>',
+      menang_poin_selisih_h2h: 'Urutan Prioritas: <strong>1. Jumlah Menang</strong> â†’ <strong>2. Poin Masuk</strong> â†’ <strong>3. Selisih Poin</strong> â†’ <strong>4. H2H</strong>',
+      menang_poin_selisih: 'Urutan Prioritas: <strong>1. Jumlah Menang</strong> â†’ <strong>2. Poin Masuk</strong> â†’ <strong>3. Selisih Poin</strong>',
+      menang_poin: 'Urutan Prioritas: <strong>1. Jumlah Menang</strong> â†’ <strong>2. Poin Masuk</strong>'
     };
 
     function getAturanKlasemen(data) {
@@ -1144,10 +112,11 @@ Analyzing
 
     function buatJejakData(data) {
       return JSON.stringify({
+        n: data.namaTurnamen || '',
         w: data.waktuUpdate || '',
-        a: data.aturanKlasemen || 'menang_selisih_poin_h2h',
+        a: data.aturanKlasemen || 'menang_selisih_poin',
         j: (data.jadwalPartai || []).map(p => [p.id, p.skorP1, p.skorP2, p.selesai]),
-        p: (data.daftarPeserta || []).map(x => [x.id, x.grup, x.nama, x.koreksiMenang, x.koreksiKalah, x.koreksiPoinMasuk, x.koreksiPoinKeluar])
+        p: (data.daftarPeserta || []).map(x => [x.id, x.nama, x.koreksiMenang, x.koreksiKalah, x.koreksiPoinMasuk, x.koreksiPoinKeluar])
       });
     }
 
@@ -1161,7 +130,7 @@ Analyzing
 
       if (dariTombol) {
         btn.disabled = true;
-        btn.textContent = '⏳ Mengambil data terbaru...';
+        btn.textContent = 'â³ Mengambil data terbaru...';
         statusEl.textContent = '';
       }
 
@@ -1181,27 +150,27 @@ Analyzing
 
         if (dariTombol) {
           if (adaPerubahan) {
-            btn.textContent = '🎉 Skor Baru Berhasil Dimuat!';
+            btn.textContent = 'ðŸŽ‰ Skor Baru Berhasil Dimuat!';
             btn.style.background = '#22c55e';
             statusEl.textContent = 'Data klasemen dan jadwal telah diperbarui.';
           } else {
-            btn.textContent = '✅ Data Sudah Paling Baru';
-            statusEl.textContent = 'Belum ada perubahan skor baru di server (jika baru disimpan panitia, tunggu ±45 detik lalu coba lagi).';
+            btn.textContent = 'âœ… Data Sudah Paling Baru';
+            statusEl.textContent = 'Belum ada perubahan skor baru di server (jika baru disimpan panitia, tunggu Â±45 detik lalu coba lagi).';
           }
           setTimeout(() => {
-            btn.textContent = '🔄 Muat Ulang Skor Terbaru';
+            btn.textContent = 'ðŸ”„ Muat Ulang Skor Terbaru';
             btn.style.background = '#0ea5e9';
             btn.disabled = false;
           }, 2200);
         }
       } catch (e) {
-        document.getElementById('judulTurnamen').textContent = '🏸 Menunggu Data Turnamen...';
+        document.getElementById('judulTurnamen').textContent = 'ðŸ¸ Menunggu Data Turnamen...';
         document.getElementById('infoWaktu').textContent = 'Belum ada data tersinkron di server.';
         if (dariTombol) {
-          btn.textContent = '⚠️ Gagal Memuat Data';
+          btn.textContent = 'âš ï¸ Gagal Memuat Data';
           statusEl.textContent = 'Periksa koneksi internet Anda lalu coba lagi.';
           setTimeout(() => {
-            btn.textContent = '🔄 Muat Ulang Skor Terbaru';
+            btn.textContent = 'ðŸ”„ Muat Ulang Skor Terbaru';
             btn.disabled = false;
           }, 2200);
         }
@@ -1210,7 +179,7 @@ Analyzing
 
     function renderSemua(data) {
       document.title = data.namaTurnamen || 'Klasemen Turnamen';
-      document.getElementById('judulTurnamen').textContent = '🏸 ' + (data.namaTurnamen || 'Turnamen Badminton');
+      document.getElementById('judulTurnamen').textContent = 'ðŸ¸ ' + (data.namaTurnamen || 'Turnamen Badminton');
       document.getElementById('subJudul').textContent = 'Mode Publik (Viewer Only)';
 
       const aturan = getAturanKlasemen(data);
@@ -1241,6 +210,12 @@ Analyzing
         });
 
         const list = Object.values(stats).map(s => ({ ...s, sel: s.pm - s.pk }));
+
+        // Hitung jumlah tim dengan Menang yang sama (khusus H2H tepat 2 tim)
+        const jumlahTimPerMenang = {};
+        list.forEach(item => {
+          jumlahTimPerMenang[item.menang] = (jumlahTimPerMenang[item.menang] || 0) + 1;
+        });
 
         const urut = list.sort((a, b) => {
           if (b.menang !== a.menang) return b.menang - a.menang;
@@ -1281,7 +256,7 @@ Analyzing
 
         return `
           <div class="card">
-            <h3>🏆 KLASEMEN ${namaGrup.toUpperCase()}</h3>
+            <h3>ðŸ† KLASEMEN ${namaGrup.toUpperCase()}</h3>
             <div class="info-prioritas">${teksPrioritas}</div>
             <div class="table-wrap">
               <table>
@@ -1293,20 +268,14 @@ Analyzing
         `;
       };
 
-      const daftarGrup = [...new Set(
-        (data.daftarPeserta || []).map(p => (p.grup || '').trim()).filter(Boolean)
-      )];
-
-      document.getElementById('tab-klasemen').innerHTML = daftarGrup.length > 0
-        ? daftarGrup.map(namaGrup => buatTabelGrup(namaGrup)).join('')
-        : '<div class="card"><p style="text-align:center;color:#94a3b8;">Belum ada data peserta.</p></div>';
+      document.getElementById('tab-klasemen').innerHTML = buatTabelGrup('Grup 1') + buatTabelGrup('Grup 2');
 
       document.getElementById('tab-jadwal').innerHTML = (data.jadwalPartai || []).map((pt, idx) => {
         const s1 = Number(pt.skorP1) || 0, s2 = Number(pt.skorP2) || 0;
         return `
           <div class="match-card ${pt.selesai ? 'selesai' : ''}">
             <div class="match-top">
-              <span>#${idx + 1} · ${pt.ronde} · ${pt.grup}</span>
+              <span>#${idx + 1} Â· ${pt.ronde} Â· ${pt.grup}</span>
               <span class="badge ${pt.selesai ? 'done' : 'wait'}">${pt.selesai ? 'SELESAI' : 'JADWAL'}</span>
             </div>
             <div class="match-body">
@@ -1314,7 +283,7 @@ Analyzing
               <div class="score-box">${pt.selesai ? s1 + ' - ' + s2 : 'VS'}</div>
               <div class="team right ${pt.selesai && s2 > s1 ? 'pemenang' : ''}">${mapPeserta[pt.idPasangan2] || '-'}</div>
             </div>
-            ${pt.keterangan ? `<div class="match-note">ℹ️ ${pt.keterangan}</div>` : ''}
+            ${pt.keterangan ? `<div class="match-note">â„¹ï¸ ${pt.keterangan}</div>` : ''}
           </div>
         `;
       }).join('');
@@ -1327,8 +296,8 @@ Analyzing
     const tahunSekarang = new Date().getFullYear();
     const elTahun = document.getElementById("tahun-copyright");
     if (elTahun) {
-      elTahun.textContent = tahunSekarang > tahunRilis ? `${tahunRilis}–${tahunSekarang}` : `${tahunRilis}`;
+      elTahun.textContent = tahunSekarang > tahunRilis ? `${tahunRilis}â€“${tahunSekarang}` : `${tahunRilis}`;
     }
   </script>
 </body>
-</html>
+</html> 
