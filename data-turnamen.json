@@ -190,7 +190,7 @@
     },
     {
       "id": "p-8",
-      "ronde": "Ronde 2",
+      "ronde": "Ronde 3",
       "grup": "Grup 2",
       "idPasangan1": "g2-1",
       "idPasangan2": "g2-5",
@@ -453,6 +453,6 @@
       "selesai": false
     }
   ],
-  "waktuUpdate": "12.17.57 WIB",
+  "waktuUpdate": "12.18.43 WIB",
   "aturanKlasemen": "menang_selisih_poin_h2h"
 }
