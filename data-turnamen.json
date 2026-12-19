@@ -440,8 +440,19 @@
       "skorP2": 0,
       "selesai": false,
       "keterangan": ""
+    },
+    {
+      "id": "partai-1797657477808",
+      "ronde": "Ronde 1",
+      "grup": "Grup 2",
+      "idPasangan1": "g2-2",
+      "idPasangan2": "g2-5",
+      "keterangan": "",
+      "skorP1": 0,
+      "skorP2": 0,
+      "selesai": false
     }
   ],
-  "waktuUpdate": "12.16.10 WIB",
+  "waktuUpdate": "12.17.57 WIB",
   "aturanKlasemen": "menang_selisih_poin_h2h"
 }
