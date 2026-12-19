@@ -318,7 +318,7 @@
       "skorP1": 0,
       "skorP2": 0,
       "selesai": false,
-      "keterangan": "Grup 2: Tri Wijaya / Anam - Istirahat"
+      "keterangan": ""
     },
     {
       "id": "p-19",
@@ -508,6 +508,6 @@
       "keterangan": "Grup 2: Yoga / Rumli - Istirahat"
     }
   ],
-  "waktuUpdate": "11.11.32 WIB",
+  "waktuUpdate": "11.11.42 WIB",
   "aturanKlasemen": "menang_selisih_poin_h2h"
 }
