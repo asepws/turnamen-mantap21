@@ -41,6 +41,7 @@
     .team.right { text-align: right; }
     .team.pemenang { color: #fbbf24; }
     .score-box { width: 68px;min-width:68px; text-align: center; background: #0f172a; padding: 5px 8px; border-radius: 6px; font-weight: 800; color: #38bdf8; font-size: 0.92rem; }
+    .score-box .skor-menang { color: #fbbf24; }
     .match-note { margin-top: 7px; font-size: 0.75rem; color: #94a3b8; }
     footer { text-align: center; padding: 14px 12px; background: #1e293b; border-radius: 12px; margin-top: 16px; border: 1px solid #334155; font-size: 0.78rem; color: #94a3b8; line-height: 1.5; }
     footer strong { color: #fbbf24; font-weight: 600; }
@@ -279,7 +280,7 @@
             </div>
             <div class="match-body">
               <div class="team ${pt.selesai && s1 > s2 ? 'pemenang' : ''}">${mapPeserta[pt.idPasangan1] || '-'}</div>
-              <div class="score-box">${pt.selesai ? s1 + ' - ' + s2 : 'VS'}</div>
+              <div class="score-box">${pt.selesai ? `<span class="${s1 > s2 ? 'skor-menang' : ''}">${s1}</span> - <span class="${s2 > s1 ? 'skor-menang' : ''}">${s2}</span>`  : 'VS' }</div>
               <div class="team right ${pt.selesai && s2 > s1 ? 'pemenang' : ''}">${mapPeserta[pt.idPasangan2] || '-'}</div>
             </div>
             ${pt.keterangan ? `<div class="match-note">ℹ️ ${pt.keterangan}</div>` : ''}
