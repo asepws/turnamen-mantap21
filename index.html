@@ -20,7 +20,7 @@
     .tab-btn.active { background: #2563eb; color: #fff; }
     .card { background: #1e293b; border-radius: 12px; padding: 12px; margin-bottom: 14px; border: 1px solid #334155; }
     .card h3 { font-size: 0.95rem; margin-bottom: 4px; color: #38bdf8; }
-    .info-prioritas { font-size: 0.76rem; color: #cbd5e1; margin-bottom: 10px; }
+    .info-prioritas { font-size: 0.6rem; color: #cbd5e1; margin-bottom: 10px; }
     .info-prioritas strong { color: #fbbf249c; }
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
@@ -72,10 +72,10 @@
     let jejakDataTerakhir = '';
 
     const LABEL_ATURAN_KLASEMEN = {
-      menang_selisih_poin_h2h: 'Urutan Prioritas: <strong>1. Jumlah Menang</strong> → <strong>2. Selisih Poin</strong> → <strong>3. Poin Masuk</strong> → <strong>4. H2H</strong>',
-      menang_poin_selisih_h2h: 'Urutan Prioritas: <strong>1. Jumlah Menang</strong> → <strong>2. Poin Masuk</strong> → <strong>3. Selisih Poin</strong> → <strong>4. H2H</strong>',
-      menang_poin_selisih: 'Urutan Prioritas: <strong>1. Jumlah Menang</strong> → <strong>2. Poin Masuk</strong> → <strong>3. Selisih Poin</strong>',
-      menang_poin: 'Urutan Prioritas: <strong>1. Jumlah Menang</strong> → <strong>2. Poin Masuk</strong>'
+      menang_selisih_poin_h2h: 'Penilaian: <strong>1. Jumlah Menang</strong> → <strong>2. Selisih Poin</strong> → <strong>3. Poin Masuk</strong> → <strong>4. H2H</strong>',
+      menang_poin_selisih_h2h: 'Penilaian: <strong>1. Jumlah Menang</strong> → <strong>2. Poin Masuk</strong> → <strong>3. Selisih Poin</strong> → <strong>4. H2H</strong>',
+      menang_poin_selisih: 'Penilaian: <strong>1. Jumlah Menang</strong> → <strong>2. Poin Masuk</strong> → <strong>3. Selisih Poin</strong>',
+      menang_poin: 'Penilaian: <strong>1. Jumlah Menang</strong> → <strong>2. Poin Masuk</strong>'
     };
 
     function getAturanKlasemen(data) {
@@ -179,7 +179,7 @@
     function renderSemua(data) {
       document.title = data.namaTurnamen || 'Klasemen Turnamen';
       document.getElementById('judulTurnamen').textContent = '🏸 ' + (data.namaTurnamen || 'Turnamen Badminton');
-      document.getElementById('subJudul').textContent = 'Mode Publik (Viewer Only)';
+      document.getElementById('subJudul').textContent = 'Public - Viewer Only';
 
       const aturan = getAturanKlasemen(data);
       const teksPrioritas = LABEL_ATURAN_KLASEMEN[aturan];
