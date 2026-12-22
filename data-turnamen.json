@@ -398,17 +398,6 @@
       "keterangan": ""
     },
     {
-      "id": "p-31",
-      "ronde": "Ronde 6",
-      "grup": "Grup 2",
-      "idPasangan1": "g2-1",
-      "idPasangan2": "g2-3",
-      "skorP1": 0,
-      "skorP2": 0,
-      "selesai": false,
-      "keterangan": ""
-    },
-    {
       "id": "p-32",
       "ronde": "Ronde 6",
       "grup": "Grup 2",
@@ -475,6 +464,6 @@
       "selesai": false
     }
   ],
-  "waktuUpdate": "22/12/2026, 13:44:34 WIB",
+  "waktuUpdate": "22/12/2026, 13:45:12 WIB",
   "aturanKlasemen": "menang_selisih_poin_h2h"
 }
