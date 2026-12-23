@@ -1,5 +1,5 @@
 {
-  "namaTurnamen": "Turnamen Badminton PB. Mantap 21",
+  "namaTurnamen": "TURNAMEN BADMINTON ANTAR KITA 2026",
   "daftarPeserta": [
     {
       "id": "g1-1",
@@ -442,6 +442,6 @@
       "selesai": false
     }
   ],
-  "waktuUpdate": "19/12/2026, 14:05:39 WIB",
+  "waktuUpdate": "23 Des 2026, 10:19:18 WIB",
   "aturanKlasemen": "menang_selisih_poin_h2h"
 }
