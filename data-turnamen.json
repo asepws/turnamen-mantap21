@@ -29,15 +29,6 @@
       "koreksiPoinKeluar": 0
     },
     {
-      "id": "g1-4",
-      "grup": "Grup 1",
-      "nama": "Ryan 17 / Asep 05",
-      "koreksiMenang": 0,
-      "koreksiKalah": 0,
-      "koreksiPoinMasuk": 0,
-      "koreksiPoinKeluar": 0
-    },
-    {
       "id": "g1-5",
       "grup": "Grup 1",
       "nama": "Sunardi / Imam",
@@ -74,15 +65,6 @@
       "koreksiPoinKeluar": 0
     },
     {
-      "id": "g2-3",
-      "grup": "Grup 2",
-      "nama": "Tri Wijaya / Anam",
-      "koreksiMenang": 0,
-      "koreksiKalah": 0,
-      "koreksiPoinMasuk": 0,
-      "koreksiPoinKeluar": 0
-    },
-    {
       "id": "g2-4",
       "grup": "Grup 2",
       "nama": "Nowo / Muktiardi",
@@ -94,7 +76,7 @@
     {
       "id": "g2-5",
       "grup": "Grup 2",
-      "nama": "Keling / Ali 05",
+      "nama": "Keling / Arlic 07",
       "koreksiMenang": 0,
       "koreksiKalah": 0,
       "koreksiPoinMasuk": 0,
