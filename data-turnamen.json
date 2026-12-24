@@ -267,7 +267,7 @@
       "id": "p-15",
       "ronde": "Ronde 3",
       "grup": "Grup 1",
-      "idPasangan1": "g1-4",
+      "idPasangan1": "grup1-1798091831569",
       "idPasangan2": "g1-5",
       "skorP1": 0,
       "skorP2": 0,
@@ -451,6 +451,6 @@
       "selesai": false
     }
   ],
-  "waktuUpdate": "24 Des 2026, 13:00:02 WIB",
+  "waktuUpdate": "24 Des 2026, 13:00:28 WIB",
   "aturanKlasemen": "menang_selisih_poin_h2h"
 }
