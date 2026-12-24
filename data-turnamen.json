@@ -319,17 +319,6 @@
       "keterangan": ""
     },
     {
-      "id": "p-24",
-      "ronde": "Ronde 4",
-      "grup": "Grup 2",
-      "idPasangan1": "g2-5",
-      "idPasangan2": "g2-3",
-      "skorP1": 0,
-      "skorP2": 0,
-      "selesai": false,
-      "keterangan": ""
-    },
-    {
       "id": "p-25",
       "ronde": "Ronde 5",
       "grup": "Grup 1",
@@ -429,6 +418,6 @@
       "selesai": false
     }
   ],
-  "waktuUpdate": "24 Des 2026, 13:06:50 WIB",
+  "waktuUpdate": "24 Des 2026, 13:07:00 WIB",
   "aturanKlasemen": "menang_selisih_poin_h2h"
 }
