@@ -76,7 +76,7 @@
     {
       "id": "g2-5",
       "grup": "Grup 2",
-      "nama": "Keling / Arlic 07",
+      "nama": "Keling / Alric 07",
       "koreksiMenang": 0,
       "koreksiKalah": 0,
       "koreksiPoinMasuk": 0,
@@ -378,6 +378,6 @@
       "selesai": false
     }
   ],
-  "waktuUpdate": "24 Des 2026, 13:07:18 WIB",
+  "waktuUpdate": "25 Des 2026, 01:32:39 WIB",
   "aturanKlasemen": "menang_selisih_poin_h2h"
 }
