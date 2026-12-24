@@ -378,7 +378,7 @@
       "ronde": "Ronde 5",
       "grup": "Grup 1",
       "idPasangan1": "g1-3",
-      "idPasangan2": "g1-4",
+      "idPasangan2": "grup1-1798091831569",
       "skorP1": 0,
       "skorP2": 0,
       "selesai": false,
@@ -451,6 +451,6 @@
       "selesai": false
     }
   ],
-  "waktuUpdate": "24 Des 2026, 13:00:48 WIB",
+  "waktuUpdate": "24 Des 2026, 13:01:09 WIB",
   "aturanKlasemen": "menang_selisih_poin_h2h"
 }
