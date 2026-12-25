@@ -99,6 +99,15 @@
       "koreksiKalah": 0,
       "koreksiPoinMasuk": 0,
       "koreksiPoinKeluar": 0
+    },
+    {
+      "id": "grup3-1798223327750",
+      "grup": "Grup 3",
+      "nama": "Randi / Ipung",
+      "koreksiMenang": 0,
+      "koreksiKalah": 0,
+      "koreksiPoinMasuk": 0,
+      "koreksiPoinKeluar": 0
     }
   ],
   "jadwalPartai": [
@@ -378,6 +387,6 @@
       "selesai": false
     }
   ],
-  "waktuUpdate": "25 Des 2026, 16:04:37 WIB",
+  "waktuUpdate": "26 Des 2026, 01:28:48 WIB",
   "aturanKlasemen": "menang_selisih_poin_h2h"
 }
