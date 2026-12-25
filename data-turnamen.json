@@ -218,8 +218,8 @@
       "grup": "Grup 2",
       "idPasangan1": "g2-4",
       "idPasangan2": "g2-5",
-      "skorP1": 38,
-      "skorP2": 42,
+      "skorP1": 42,
+      "skorP2": 38,
       "selesai": true,
       "keterangan": ""
     },
@@ -378,6 +378,6 @@
       "selesai": false
     }
   ],
-  "waktuUpdate": "25 Des 2026, 14:55:28 WIB",
+  "waktuUpdate": "25 Des 2026, 14:59:32 WIB",
   "aturanKlasemen": "menang_selisih_poin_h2h"
 }
