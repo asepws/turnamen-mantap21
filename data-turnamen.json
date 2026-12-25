@@ -117,6 +117,15 @@
       "koreksiKalah": 0,
       "koreksiPoinMasuk": 0,
       "koreksiPoinKeluar": 0
+    },
+    {
+      "id": "grup3-1798223642054",
+      "grup": "Grup 3",
+      "nama": "Gilang / Lintang",
+      "koreksiMenang": 0,
+      "koreksiKalah": 0,
+      "koreksiPoinMasuk": 0,
+      "koreksiPoinKeluar": 0
     }
   ],
   "jadwalPartai": [
@@ -407,6 +416,6 @@
       "selesai": false
     }
   ],
-  "waktuUpdate": "26 Des 2026, 01:32:51 WIB",
+  "waktuUpdate": "26 Des 2026, 01:34:02 WIB",
   "aturanKlasemen": "menang_selisih_poin_h2h"
 }
