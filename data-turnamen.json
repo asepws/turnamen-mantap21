@@ -412,19 +412,8 @@
       "skorP1": 0,
       "skorP2": 0,
       "selesai": false
-    },
-    {
-      "id": "partai-1798223905506",
-      "ronde": "Ronde 1",
-      "grup": "Grup 3",
-      "idPasangan1": "grup3-1798223471700",
-      "idPasangan2": "grup3-1798223723161",
-      "keterangan": "",
-      "skorP1": 0,
-      "skorP2": 0,
-      "selesai": false
     }
   ],
-  "waktuUpdate": "26 Des 2026, 03:12:35 WIB",
+  "waktuUpdate": "26 Des 2026, 03:12:46 WIB",
   "aturanKlasemen": "menang_selisih_poin_h2h"
 }
