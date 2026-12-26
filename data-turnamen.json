@@ -409,11 +409,11 @@
       "idPasangan1": "g2-5",
       "idPasangan2": "g2-6",
       "keterangan": "",
-      "skorP1": 15,
-      "skorP2": 30,
-      "selesai": true
+      "skorP1": 0,
+      "skorP2": 0,
+      "selesai": false
     }
   ],
-  "waktuUpdate": "26 Des 2026, 21:30:08 WIB",
+  "waktuUpdate": "26 Des 2026, 21:32:08 WIB",
   "aturanKlasemen": "menang_selisih_poin_h2h"
 }
