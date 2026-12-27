@@ -344,7 +344,50 @@
       color: #cbd5e1;
       line-height: 1.5;
     }
+ /* Bagian Kontak */
+    .contact-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      background: rgba(15, 32, 48, 0.72);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      border-radius: 16px;
+      padding: 22px 26px;
+      margin-top: 12px;
+      backdrop-filter: blur(8px);
+    }
 
+    .contact-info h3 {
+      font-size: 1.1rem;
+      color: #facc15;
+      margin-bottom: 6px;
+    }
+
+    .contact-info p {
+      font-size: 0.92rem;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-wa {
+      color: #06281d;
+      background: linear-gradient(135deg, #34d399, #10b981);
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.35);
+    }
+
+    .btn-email {
+      color: #f8fafc;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+    }
     /* Footer */
     .site-footer {
       position: relative;
@@ -507,6 +550,27 @@
     </section>
   </main>
 
+  <!-- Kontak & Informasi -->
+    <h2 class="section-title">&#128222; Kontak &amp; Informasi</h2>
+    <section class="contact-box">
+      <div class="contact-info">
+        <h3>Butuh Sistem SkorBadminton untuk Event Anda?</h3>
+        <p>
+          Email: <strong>asepws@gmail.com</strong> &bull;
+          WhatsApp: <strong>+62 822-6003-3375</strong><br>
+          <small style="color:#94a3b8;">ID Pengembang: asepws@gmail.com.vgh05021.82260033375</small>
+        </p>
+      </div>
+      <div class="contact-actions">
+        <a href="https://wa.me/6282260033375" target="_blank" rel="noopener" class="cta-btn btn-wa">
+          &#128172; WhatsApp
+        </a>
+        <a href="mailto:asepws@gmail.com" class="cta-btn btn-email">
+          &#9993;&#65039; Kirim Email
+        </a>
+      </div>
+    </section>
+  
   <footer class="site-footer">
     &copy; 2026 Turnamen Badminton PB. Mantap 21 Jilid 2 &bull; Sistem Skor Digital SkorBadminton v.2
   </footer>
