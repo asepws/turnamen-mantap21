@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkorBadminton v.2 — Sistem Skor Digital & Turnamen</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #f8fafc;
+      background-color: #06131f;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Latar Belakang */
+    .bg-wrapper {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(16, 185, 129, 0.16), transparent 40%),
+        radial-gradient(circle at 85% 15%, rgba(250, 204, 21, 0.12), transparent 38%),
+        linear-gradient(180deg, #06131f 0%, #091d2b 55%, #040d15 100%);
+    }
+
+    /* Navbar (Selaras dengan landing-page.css) */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 25px;
+      background: rgba(6, 19, 31, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(52, 211, 153, 0.25);
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Arial Black', 'Segoe UI', sans-serif;
+      font-size: 1.25rem;
+      letter-spacing: 1.5px;
+      color: #facc15;
+      text-decoration: none;
+    }
+
+    .nav-logo {
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: #e2e8f0;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: all 0.25s ease;
+    }
+
+    .nav-link:hover {
+      color: #facc15;
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(250, 204, 21, 0.35);
+    }
+
+    .nav-link.active {
+      color: #06281d;
+      background: linear-gradient(90deg, #34d399, #10b981);
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+    }
+
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 38px;
+      height: 38px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 8px;
+      cursor: pointer;
+      padding: 7px;
+    }
+
+    .nav-toggle span {
+      display: block;
+      width: 100%;
+      height: 2px;
+      background: #facc15;
+      border-radius: 2px;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .nav-toggle.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-toggle.active span:nth-child(2) { opacity: 0; }
+    .nav-toggle.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Container Konten */
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 40px 20px 60px;
+      flex: 1;
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 20px 10px 44px;
+    }
+
+    .badge-top {
+      display: inline-block;
+      padding: 6px 18px;
+      margin-bottom: 16px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      color: #06281d;
+      background: linear-gradient(90deg, #34d399, #10b981);
+      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.4);
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.5vw, 3.3rem);
+      line-height: 1.15;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .highlight-gold { color: #facc15; }
+    .highlight-green { color: #34d399; }
+
+    .hero p {
+      max-width: 720px;
+      margin: 0 auto 28px;
+      font-size: clamp(0.98rem, 1.4vw, 1.12rem);
+      color: #cbd5e1;
+      line-height: 1.65;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      font-size: 0.96rem;
+      font-weight: 700;
+      padding: 12px 26px;
+      border-radius: 999px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .cta-btn:hover { transform: translateY(-2px); }
+
+    .btn-primary {
+      color: #1a1202;
+      background: linear-gradient(135deg, #fde047, #f59e0b);
+      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.35);
+    }
+
+    .btn-secondary {
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+    }
+
+    /* Section Title */
+    .section-title {
+      font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+      margin: 38px 0 18px;
+      color: #facc15;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(250, 204, 21, 0.45), transparent);
+    }
+
+    /* Grid Kartu Fitur */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: rgba(15, 32, 48, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      padding: 22px;
+      backdrop-filter: blur(8px);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(52, 211, 153, 0.55);
+    }
+
+    .card-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      font-size: 1.35rem;
+      margin-bottom: 14px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+    }
+
+    .card h3 {
+      font-size: 1.08rem;
+      color: #f8fafc;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 0.92rem;
+      color: #cbd5e1;
+      line-height: 1.58;
+    }
+
+    /* Highlight Fitur Turnamen */
+    .tournament-box {
+      background: linear-gradient(145deg, rgba(6, 46, 36, 0.78), rgba(10, 26, 42, 0.85));
+      border: 1px solid rgba(250, 204, 21, 0.38);
+      border-radius: 18px;
+      padding: 26px;
+      margin-top: 12px;
+    }
+
+    .tournament-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .tournament-list li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      background: rgba(0, 0, 0, 0.24);
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: #e2e8f0;
+    }
+
+    .check {
+      color: #34d399;
+      font-weight: 900;
+      font-size: 1rem;
+      line-height: 1.3;
+    }
+
+    /* Alur Penggunaan */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .step-card {
+      background: rgba(15, 32, 48, 0.6);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .step-num {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #06281d;
+      background: #facc15;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .step-card h4 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+      color: #fff;
+    }
+
+    .step-card p {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+
+    /* Footer */
+    .site-footer {
+      position: relative;
+      z-index: 10;
+      padding: 18px 20px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      background: rgba(4, 14, 22, 0.6);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    /* Responsif Mobile */
+    @media (max-width: 900px) {
+      .navbar { padding: 12px 20px; }
+      .nav-toggle { display: flex; }
+
+      .nav-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+        padding: 14px 20px 18px;
+        background: rgba(6, 19, 31, 0.97);
+        border-bottom: 1px solid rgba(52, 211, 153, 0.3);
+      }
+
+      .nav-menu.open { display: flex; }
+      .nav-link { text-align: center; padding: 10px 16px; }
+      .tournament-box { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-wrapper" aria-hidden="true"></div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <a href="index.html" class="nav-brand">
+      <img src="images/logo-pbmantap21-circle.png" alt="Logo PB. Mantap 21" class="nav-logo" onerror="this.style.display='none'">
+      <span>PB. MANTAP 21</span>
+    </a>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Buka Menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <nav class="nav-menu" id="nav-menu">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="skorbadminton.html" class="nav-link active">SkorBadminton</a>
+      <a href="turnamen.html" class="nav-link">Turnamen</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="badge-top">SISTEM SKOR DIGITAL &bull; V.2</div>
+      <h1>
+        Aplikasi <span class="highlight-gold">SkorBadminton</span><br>
+        <span class="highlight-green">Live &amp; Terintegrasi</span>
+      </h1>
+      <p>
+        Solusi papan skor digital untuk pertandingan bulutangkis harian maupun turnamen resmi.
+        Dilengkapi tampilan layar TV/monitor, kontrol jarak jauh via HP (Remote), tampilan penonton
+        real-time, serta manajemen jadwal dan klasemen otomatis.
+      </p>
+      <div class="hero-actions">
+        <a href="turnamen.html" class="cta-btn btn-primary">&#127942; Lihat Klasemen &amp; Jadwal Live</a>
+        <a href="index.html" class="cta-btn btn-secondary">&larr; Kembali ke Home</a>
+      </div>
+    </section>
+
+    <!-- Fitur Utama -->
+    <h2 class="section-title">&#127992; Fitur Utama Aplikasi</h2>
+    <section class="feature-grid">
+      <article class="card">
+        <div class="card-icon">&#128250;</div>
+        <h3>Papan Skor TV / Layar Besar</h3>
+        <p>Tampilan kontras tinggi yang nyaman dilihat dari jauh di layar TV, proyektor, maupun HP mode <em>fullscreen landscape</em>.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">&#128241;</div>
+        <h3>Remote Control dari HP</h3>
+        <p>Wasit atau operator dapat menambah skor, <em>undo</em>, menukar posisi tim/lapangan, hingga memulai partai langsung dari smartphone via WebSocket.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">&#9889;</div>
+        <h3>Sinkronisasi Real-Time</h3>
+        <p>Setiap perubahan poin di papan skor otomatis tersiarkan ke layar Live Skor penonton tanpa perlu memuat ulang halaman.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">&#128190;</div>
+        <h3>Backup &amp; Arsip Lokal Server</h3>
+        <p>Riwayat pertandingan dan data turnamen dapat dicadangkan (backup) dan dipulihkan (restore) langsung dari folder arsip server maupun file JSON.</p>
+      </article>
+    </section>
+
+    <!-- Fitur Turnamen -->
+    <h2 class="section-title">&#127942; Fitur Manajemen Turnamen</h2>
+    <section class="tournament-box">
+      <p style="color:#cbd5e1; line-height:1.6;">
+        Seluruh alur turnamen — dari pembagian grup hingga laporan akhir — terhubung langsung antara
+        halaman panitia, papan skor TV, dan halaman publik GitHub Pages.
+      </p>
+      <ul class="tournament-list">
+        <li>
+          <span class="check">&#10003;</span>
+          <span><strong>Klasemen Otomatis &amp; Dinamis:</strong> Mendukung banyak grup sekaligus dengan aturan urutan prioritas (Menang, Selisih Poin, Poin Masuk, &amp; Head-to-Head).</span>
+        </li>
+        <li>
+          <span class="check">&#10003;</span>
+          <span><strong>Jadwal &amp; Kirim ke Papan Skor:</strong> Panitia cukup memilih partai dari jadwal untuk langsung menampilkan nama pasangan di TV dan Remote.</span>
+        </li>
+        <li>
+          <span class="check">&#10003;</span>
+          <span><strong>Mode Publik &amp; Admin (PIN):</strong> Halaman manajemen aman dengan kunci PIN panitia agar data pertandingan hanya dapat diubah oleh petugas.</span>
+        </li>
+        <li>
+          <span class="check">&#10003;</span>
+          <span><strong>Export Laporan Excel (.xlsx):</strong> Rekap seluruh klasemen grup dan jadwal pertandingan dapat diunduh langsung dalam format Excel rapi.</span>
+        </li>
+        <li>
+          <span class="check">&#10003;</span>
+          <span><strong>Sinkronisasi Cloud &amp; GitHub Pages:</strong> Hasil skor otomatis dikirim ke GitHub Pages dan Google Apps Script agar penonton bisa memantau dari HP masing-masing.</span>
+        </li>
+        <li>
+          <span class="check">&#10003;</span>
+          <span><strong>Siap Multi-Turnamen:</strong> Dirancang untuk mendukung banyak event sekaligus dalam file data terpisah tanpa saling menimpa.</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Alur Penggunaan -->
+    <h2 class="section-title">&#9881;&#65039; Cara Kerja Singkat</h2>
+    <section class="steps-grid">
+      <div class="step-card">
+        <span class="step-num">LANGKAH 1</span>
+        <h4>Pilih Jadwal Partai</h4>
+        <p>Panitia membuka menu Turnamen, masuk Mode Admin, lalu memilih partai yang akan bertanding.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-num">LANGKAH 2</span>
+        <h4>Kendalikan Skor Live</h4>
+        <p>Skor dijalankan melalui Remote HP dan langsung tampil serempak di layar TV serta Live Skor penonton.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-num">LANGKAH 3</span>
+        <h4>Klasemen &amp; Cloud Update</h4>
+        <p>Setelah pertandingan selesai, skor otomatis masuk ke klasemen dan disinkronkan ke halaman publik.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    &copy; 2026 Turnamen Badminton PB. Mantap 21 Jilid 2 &bull; Sistem Skor Digital SkorBadminton v.2
+  </footer>
+
+  <script>
+    const navToggle = document.getElementById('nav-toggle');
+    const navMenu = document.getElementById('nav-menu');
+
+    navToggle.addEventListener('click', function () {
+      const isOpen = navMenu.classList.toggle('open');
+      navToggle.classList.toggle('active', isOpen);
+      navToggle.setAttribute('aria-expanded', isOpen);
+    });
+
+    document.querySelectorAll('.nav-link').forEach(function (link) {
+      link.addEventListener('click', function () {
+        navMenu.classList.remove('open');
+        navToggle.classList.remove('active');
+        navToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  </script>
+
+</body>
+</html>
