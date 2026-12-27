@@ -529,3 +529,79 @@ body {
     justify-content: center;
   }
 }
+
+/* =========================================================
+   ANIMASI TAMBAHAN (SETARA VERSI TAILWIND, 100% OFFLINE)
+   ========================================================= */
+
+/* 1. Background Zoom Halus (Ken Burns) */
+@keyframes kenBurns {
+  0%   { transform: scale(1.02) translate(0, 0); }
+  50%  { transform: scale(1.1) translate(-1%, -0.8%); }
+  100% { transform: scale(1.02) translate(0, 0); }
+}
+
+.bg-image {
+  animation: kenBurns 24s ease-in-out infinite;
+}
+
+/* 2. Kartu Kiri & Kanan Melayang Halus Setelah Masuk */
+@keyframes floatLeft {
+  0%, 100% { transform: translateY(0px) rotate(-1.2deg); }
+  50%      { transform: translateY(-10px) rotate(0.4deg); }
+}
+
+@keyframes floatRight {
+  0%, 100% { transform: translateY(0px) rotate(1.2deg); }
+  50%      { transform: translateY(-12px) rotate(-0.4deg); }
+}
+
+.slide-from-left {
+  animation:
+    slideInLeft 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+    floatLeft 6s ease-in-out 0.95s infinite;
+}
+
+.slide-from-right {
+  animation:
+    slideInRight 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+    floatRight 6.8s ease-in-out 0.95s infinite;
+}
+
+/* Hentikan goyangan saat kursor diarahkan ke kartu */
+.glass-card:hover {
+  transform: scale(1.05) translateY(-6px);
+  border-color: #facc15;
+  box-shadow: 0 16px 36px rgba(250, 204, 21, 0.35);
+}
+
+/* 3. Kilau Emas Bergerak pada Judul "PB. Mantap 21" */
+@keyframes goldShimmer {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.highlight-gold {
+  background: linear-gradient(120deg, #fef08a 0%, #f59e0b 28%, #ffffff 50%, #eab308 72%, #fde047 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldShimmer 4.5s ease-in-out infinite;
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.9));
+}
+
+/* 4. Denyut Cahaya (Glow Pulse) pada Kotak Lokasi / Venue */
+@keyframes glowPulse {
+  0%, 100% {
+    box-shadow: 0 0 16px rgba(16, 185, 129, 0.3), 0 8px 25px rgba(0, 0, 0, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 28px rgba(16, 185, 129, 0.6), 0 0 42px rgba(250, 204, 21, 0.25);
+  }
+}
+
+.info-box {
+  animation: glowPulse 3.2s ease-in-out infinite;
+}
