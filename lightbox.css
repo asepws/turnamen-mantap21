@@ -14,7 +14,9 @@
   align-items: center;
   padding: 20px;
 }
-
+.lightbox:hover {
+  cursor: pointer;
+}
 .lightbox.active {
   display: flex;
 }
