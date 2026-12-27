@@ -23,6 +23,7 @@
   <meta name="twitter:title" content="Turnamen Badminton PB. Mantap 21 Jilid 2">
   <meta name="twitter:description" content="Jadwal pertandingan, klasemen live, dan sistem SkorBadminton v.2.">
   <meta name="twitter:image" content="https://turnamen-pbmantap21.asepws.my.id/images/Badminton-Skor-v.2-Arena-Promo.jpg">
+  <link rel="stylesheet" href="lightbox.css">
   <style>
     * {
       margin: 0;
@@ -490,7 +491,7 @@
     <h2 class="section-title">&#127992; Fitur Utama Aplikasi</h2>
     <section class="feature-grid">
       <article class="card">
-        <div class=""><img src="https://turnamen-pbmantap21.asepws.my.id/images/Badminton-Skor-v.2-Arena-Promo.jpg" style="width:100%"></div>
+        <div class=""><img src="https://turnamen-pbmantap21.asepws.my.id/images/skorbadmintonv2-landscape1mp.jpg" onclick="openLightbox('images/skorbadmintonv2-landscape1mp.jpg', 'Sistem Badminton Skor v.2')" style="width:100%"></div>
         
       </article>
       <article class="card">
@@ -599,6 +600,12 @@
     &copy; 2026 Asep WS &bull; Sistem Skor Digital SkorBadminton v.2
   </footer>
 
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <span class="lightbox-close">&times;</span>
+    <img id="lightbox-img" class="lightbox-content" src="" alt="Preview">
+    <p id="lightbox-caption" class="lightbox-caption"></p>
+  </div>
+  
   <script>
     const navToggle = document.getElementById('nav-toggle');
     const navMenu = document.getElementById('nav-menu');
@@ -617,6 +624,17 @@
       });
     });
   </script>
+<script>
+  function openLightbox(src, caption) {
+    document.getElementById('lightbox-img').src = src;
+    document.getElementById('lightbox-caption').textContent = caption;
+    document.getElementById('lightbox').classList.add('active');
+  }
 
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('active');
+  }
+</script>
+  
 </body>
 </html>
