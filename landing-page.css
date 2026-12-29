@@ -90,6 +90,7 @@ body {
 .logo-main-title {
   width: 100px;            /* Ubah angkanya jika ingin logo lebih besar/kecil */
   height: 100px;
+   margin-top: 10px;
   object-fit: contain;    /* Menjaga bentuk logo tetap bulat/proporsional */
 }
 
