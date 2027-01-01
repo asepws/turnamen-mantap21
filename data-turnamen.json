@@ -232,9 +232,9 @@
       "grup": "Grup 2",
       "idPasangan1": "g2-1",
       "idPasangan2": "g2-6",
-      "skorP1": 0,
-      "skorP2": 0,
-      "selesai": false,
+      "skorP1": 35,
+      "skorP2": 42,
+      "selesai": true,
       "keterangan": ""
     },
     {
@@ -414,6 +414,6 @@
       "selesai": false
     }
   ],
-  "waktuUpdate": "01 Jan 2027, 14:03:04 WIB",
+  "waktuUpdate": "01 Jan 2027, 14:16:21 WIB",
   "aturanKlasemen": "menang_selisih_poin_h2h"
 }
